@@ -39,7 +39,7 @@ try:
     for _f in os.listdir('release/www/assets'):
         _p='release/www/assets/'+_f; _b=os.path.getsize(_p)
         if _f.endswith('.jpg'): _fmt=('JPEG',dict(quality=80,optimize=True,progressive=True))
-        elif _f.endswith('.webp') and _b>=150000: _fmt=('WEBP',dict(quality=80,method=4))
+        elif _f.endswith('.webp') and _b>=150000 and not _re.fullmatch(r'cut\d+x\.webp',_f): _fmt=('WEBP',dict(quality=80,method=4))  # 캐릭터 원본 일러스트(cutNNx)는 화질 그대로
         else: continue
         _im=_Im.open(_p); _o=_io.BytesIO(); (_im.convert('RGB') if _fmt[0]=='JPEG' else _im).save(_o,_fmt[0],**_fmt[1])
         _n0+=_b
