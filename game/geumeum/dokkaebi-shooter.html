@@ -583,6 +583,50 @@ button.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(232,18
 .arc-card .cards{position:relative;width:7cqw;height:7cqw}.arc-card .cards i{position:absolute;top:1cqw;width:4cqw;height:5.4cqw;border-radius:.5cqw;background:repeating-linear-gradient(45deg,#3a2a66 0 .5cqw,#2a1d4c .5cqw 1cqw);border:.2cqw solid #e8b84a}.arc-card .cards i:first-child{left:.3cqw;transform:rotate(-12deg)}.arc-card .cards i:last-child{left:2.7cqw;transform:rotate(10deg);background:#f4ecd8}
 </style>
 
+<style>/* 기획 34: 상점 개편 · 상점 안 글자는 프리텐다드(SIL OFL) */
+@font-face{font-family:'Pretendard';font-weight:500;font-display:swap;src:url(assets/fonts/Pretendard-Medium.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:600;font-display:swap;src:url(assets/fonts/Pretendard-SemiBold.subset.woff2) format('woff2')}
+@font-face{font-family:'Pretendard';font-weight:800;font-display:swap;src:url(assets/fonts/Pretendard-ExtraBold.subset.woff2) format('woff2')}
+#ovShop{--display:'Pretendard',sans-serif;font-family:'Pretendard',sans-serif;font-weight:500;display:block;padding:0;background:linear-gradient(rgba(8,4,10,.3),rgba(8,4,10,.3)),url(assets/bgS23h.jpg) center/cover;color:#3a2412}
+#ovShop[hidden]{display:none}
+#ovShop::before{content:none}
+#ovShop .sh-left{position:absolute;left:0;top:0;bottom:0;width:43%}
+#ovShop .sh-gh{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:none;filter:drop-shadow(0 0 1.2cqw rgba(0,0,0,.6))}
+#ovShop .sh-bub{position:absolute;left:4%;right:3%;bottom:2.5%;background:linear-gradient(180deg,#fbf3de,#efe0bb);border:.3cqw solid #c9962e;border-radius:1.2cqw;padding:2.4cqw 1.6cqw 1.2cqw;box-shadow:0 .6cqw 2cqw rgba(0,0,0,.55);text-align:left}
+#ovShop .sh-bub::after{content:'';position:absolute;top:-1.6cqw;left:46%;border:1.5cqw solid transparent;border-top:0;border-bottom:1.6cqw solid #c9962e}
+#ovShop .sh-nm{position:absolute;top:-1.3cqw;left:1.4cqw;background:#8e1f1a;color:#ffd970;font-weight:800;font-size:max(12px,1.35cqw);padding:.15cqw 1cqw;border-radius:.4cqw;border:.15cqw solid #e0b040}
+#ovShop #shopSay{margin:0;color:#3a2412;font-weight:600;font-size:max(12px,1.45cqw);line-height:1.45}
+#ovShop #shopSay em{font-style:normal;color:#a3201a;font-weight:800}
+#ovShop .sh-panel{position:absolute;left:43%;right:1.6%;top:5.5%;bottom:2.5%;display:flex;flex-direction:column;gap:.8cqw;padding:2.6cqw 1.8cqw 1cqw;background:linear-gradient(180deg,#7d1812,#5c0f0b);border:.35cqw solid #d6a640;outline:.15cqw solid #f3d27a;outline-offset:-.8cqw;border-radius:.8cqw;box-shadow:0 1cqw 3cqw rgba(0,0,0,.6)}
+#ovShop .sh-plq{position:absolute;top:-2.2cqw;left:50%;transform:translateX(-50%);background:linear-gradient(180deg,#3a2210,#22130a);color:#ffd970;border:.25cqw solid #d6a640;border-radius:.5cqw;padding:.35cqw 3cqw;font-weight:800;font-size:max(15px,2cqw);letter-spacing:.2em;white-space:nowrap}
+#ovShop .shop-head{display:flex;align-items:center;gap:1cqw;width:100%}
+#ovShop .shop-head>b{flex:1;display:flex;gap:1.6cqw;align-items:center;font-family:'Pretendard',sans-serif;font-weight:800;font-size:max(13px,1.6cqw);color:#ffe9a8}
+#ovShop .sh-w{display:inline-flex;align-items:center;gap:.5cqw;background:rgba(0,0,0,.35);border:.15cqw solid #a8812e;border-radius:2cqw;padding:.15cqw 1cqw .15cqw .25cqw}
+#ovShop .sh-w img{width:max(18px,2.2cqw);height:max(18px,2.2cqw);object-fit:contain}
+#ovShop .sh-coin{display:inline-block;width:max(16px,1.9cqw);height:max(16px,1.9cqw);border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a0,#d39a26 60%,#8a5a12);box-shadow:inset 0 0 0 .15cqw #7a4e10;position:relative}
+#ovShop .sh-coin::after{content:'';position:absolute;left:50%;top:50%;width:30%;height:30%;transform:translate(-50%,-50%);background:#3a2210}
+#ovShop #btnShopX{background:#22130a;color:#ffe9a8;border:.18cqw solid #d6a640;font-family:'Pretendard',sans-serif;font-weight:600;font-size:max(12px,1.4cqw);padding:max(3px,.4cqw) max(10px,1.4cqw)}
+#ovShop .shop-tabs{display:flex;gap:.8cqw}
+#ovShop .shop-tabs button{flex:1;font-family:'Pretendard',sans-serif;font-weight:600;font-size:max(13px,1.55cqw);padding:max(4px,.55cqw) 0;background:linear-gradient(180deg,#8a5a30,#5e3a1c);color:#f5deb0;border:.18cqw solid #3a2210;border-radius:.4cqw}
+#ovShop .shop-tabs button[aria-selected="true"]{background:linear-gradient(180deg,#ffe28a,#d4a033);color:#4a1c0c;border-color:#fff0b8;font-weight:800}
+#ovShop .shop-list{grid-template-columns:1fr 1fr;gap:.9cqw;padding:.5cqw .6cqw .3cqw .4cqw}
+#ovShop .shop-list .card{flex-direction:row;align-items:stretch;gap:1cqw;padding:.7cqw;background:linear-gradient(180deg,#fbf3de,#ecdcb4);border:.2cqw solid #b8923e;border-radius:.6cqw;text-align:left;color:#3a2412;cursor:pointer}
+#ovShop .shop-list .card.sel{border-color:#ffd24a;box-shadow:0 0 0 .25cqw #ffd24a,0 0 1.6cqw rgba(255,210,74,.7);background:linear-gradient(180deg,#fff9e6,#f5e6bf)}
+#ovShop .card .sh-pic{flex:none;width:max(54px,7.4cqw);height:max(54px,7.4cqw);border-radius:.5cqw;border:.3cqw solid #8a8a8a;background:radial-gradient(circle,#fff 0,#e8dcc0 75%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#ovShop .card .sh-pic img{width:92%;height:92%;object-fit:contain}
+#ovShop .card.gr1 .sh-pic{border-color:#3d7ad8}#ovShop .card.gr2 .sh-pic,#ovShop .card.grh .sh-pic{border-color:#8a3fc8}#ovShop .card.grh .sh-pic img{object-fit:cover;object-position:50% 12%;width:100%;height:100%}
+#ovShop .card .sh-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:.25cqw}
+#ovShop .card .sh-tx b{font-family:'Pretendard',sans-serif;font-weight:800;font-size:max(13px,1.5cqw);color:#3a2412;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ovShop .card.gr1 .sh-tx b{color:#1f4f9a}#ovShop .card.gr2 .sh-tx b,#ovShop .card.grh .sh-tx b{color:#6a2a9a}
+#ovShop .card .sh-tx small{font-weight:500;font-size:max(11px,1.15cqw);color:#7a6040}
+#ovShop .card .sh-bt{margin-top:auto;display:flex;gap:.5cqw}
+#ovShop .card .sh-bt button{flex:1;width:auto;margin:0;font-family:'Pretendard',sans-serif;font-weight:800;font-size:max(12px,1.3cqw);padding:max(3px,.35cqw) .4cqw;background:linear-gradient(180deg,#ffe28a,#c99328);color:#4a1c0c;border:.15cqw solid #8a5a12;border-radius:.4cqw;white-space:nowrap}
+#ovShop .card .sh-bt button.poor{background:linear-gradient(180deg,#eadbb4,#cfbb8c);color:#8a6a40;border-color:#a8926a}
+#ovShop .card .sh-bt button:disabled,#ovShop .card .sh-bt .lock{background:#9a948a;color:#f2eee6;border-color:#7a746a;font-weight:600}
+#ovShop .card .sh-bt .lock{flex:1;font-size:max(11px,1.1cqw);padding:max(3px,.35cqw) .4cqw;border:.15cqw solid #7a746a;border-radius:.4cqw;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ovShop .shop-note{margin:0;font-size:max(10px,1.05cqw)!important;color:#f0d9a8!important;text-align:left;line-height:1.35}
+#ovShop .sh-how{margin:0;font-size:max(10px,1.05cqw);color:#ffd970;font-weight:600;text-align:center}
+</style>
 <main class="wrap">
   <div class="top">
     <div>
@@ -793,9 +837,12 @@ button.chip.on{border-color:var(--gold);color:var(--gold);background:rgba(232,18
       <div class="dex-body"><div class="dex-grid" id="dexGrid"></div><div class="dex-info" id="dexInfo"></div></div>
     </div>
     <div class="overlay shop" id="ovShop" hidden>
-      <div class="shop-head"><b id="shopWallet"></b><div class="shop-tabs" role="tablist"><button type="button" data-tab="moon">달조각</button><button type="button" data-tab="eq">장비</button><button type="button" data-tab="hero">동료</button></div><button type="button" id="btnShopX">닫기</button></div>
+      <div class="sh-left"><img class="sh-gh" src="assets/shop_geumhwa.webp" alt=""><div class="sh-bub"><span class="sh-nm">금화</span><p id="shopSay"></p></div></div>
+      <div class="sh-panel"><div class="sh-plq">도깨비 장터</div>
+      <div class="shop-head"><b id="shopWallet"></b><button type="button" id="btnShopX">닫기</button></div>
+      <div class="shop-tabs" role="tablist"><button type="button" data-tab="moon">달조각</button><button type="button" data-tab="eq">장비</button><button type="button" data-tab="hero">동료</button></div>
       <div class="shop-list" id="shopList"></div>
-      <p class="shop-note" id="shopNote"></p>
+      <p class="shop-note" id="shopNote"></p><p class="sh-how">한 번 누르면 금화가 소개 · 한 번 더 누르면 구매</p></div>
     </div>
     <div class="overlay offer res pay" id="ovPay" hidden>
       <h2 id="payTitle"></h2>
@@ -5954,35 +6001,57 @@ function grantProduct(id) {
 const moonPriceOf = ch => CH[ch].from < 0 ? 400 : 120 + 30 * (CH[ch].from || 0); // 달조각으로 바로 데려오기(대장을 아직 못 이겨도 된다)
 let shopTab = 'moon';
 const card = (cls, img, title, sub, btn) => '<div class="card ' + cls + '"><img src="' + img + '" alt=""><b>' + title + '</b><small>' + sub + '</small>' + btn + '</div>';
-function openShop(tab) { if (tab) shopTab = tab; $('ovShop').hidden = false; renderShop(); }
+/* 기획 34: 상점 = 금화의 도깨비 장터. 한 번 누르면 금화가 소개, 같은 물품을 한 번 더 누르면 구매 */
+let shopSel = null, shopTail = 0;
+const SHOP_TAIL = ['한 판 걸어 보실래요?', '이건 운이 좋아야 들어온답니다~', '오늘만 이 값이에요~'];
+const SHOP_TABSAY = { moon: '반짝이는 달조각! 지금이 제일 싸요~', eq: '어서 와요~ 오늘은 뭘 걸어 보실래요?', hero: '이 친구도 우리 장터에선 몸값이 있답니다~' };
+const shopSay = h => { $('shopSay').innerHTML = h; };
+const shCard = (key, gr, img, title, sub, btns) => '<div class="card ' + gr + (shopSel === key ? ' sel' : '') + '" data-k="' + key + '"><span class="sh-pic"><img src="' + img + '" alt=""></span><span class="sh-tx"><b>' + title + '</b><small>' + sub + '</small><span class="sh-bt">' + btns + '</span></span></div>';
+function shopInfo(key) {
+  const [t, id] = key.split(':');
+  if (t === 'p') { const p = PRODUCTS.find(x => x.id === id); return { name: p.name, desc: '달조각 ' + p.moon.toLocaleString() + (p.bonus ? '에 덤으로 ' + p.bonus + '개 더' : '') + (p.eq ? ', 희귀 무기 「' + eqById(p.eq).name + '」까지! 한 번만 살 수 있어요' : '') + ' · ' + Billing.price(p) }; }
+  if (t === 'e') { const e = eqById(id), own = SAVE.eq[e.id]; return { name: e.name, desc: SLOT[e.slot] + ' · ' + GN[e.g] + ' — ' + eqDesc(e, own || 1) + (own ? ' (이미 가지고 계세요)' : !e.cost && e.need ? ' · ' + e.need : '') }; }
+  const i = +id, c = CH[i]; return { name: c.name, desc: (c.from + 1) + '층 대장' + (SAVE.owned.includes(i) ? ' · 이미 동료예요' : SAVE.beaten.includes(c.from) ? ' · 이겨 본 상대라 골드로도 데려올 수 있어요' : ' · 아직 못 이겼으니 달조각으로만 모실 수 있어요') };
+}
+function openShop(tab) { if (tab) shopTab = tab; shopSel = null; $('ovShop').hidden = false; shopSay('어서 와요~ 오늘은 뭘 걸어 보실래요?'); renderShop(); }
 function renderShop() {
-  $('shopWallet').textContent = '골드 ' + SAVE.gold.toLocaleString() + ' · 달조각 ' + SAVE.moon.toLocaleString();
-  document.querySelectorAll('.shop-tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === shopTab)));
+  $('shopWallet').innerHTML = '<span class="sh-w"><i class="sh-coin"></i>' + SAVE.gold.toLocaleString() + '</span><span class="sh-w"><img src="assets/eq/moon.webp" alt="">' + SAVE.moon.toLocaleString() + '</span>';
+  document.querySelectorAll('#ovShop .shop-tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === shopTab)));
   let h = '', note = '';
   if (shopTab === 'moon') {
     for (const p of PRODUCTS) { if (p.once && SAVE.starter) continue;
-      h += card(p.once ? 'g2' : p.bonus ? 'g1' : '', 'assets/eq/' + p.img + '.webp', p.name, '달조각 ' + p.moon.toLocaleString() + (p.bonus ? ' + 덤 ' + p.bonus : '') + (p.eq ? '<br>+ ' + eqById(p.eq).name + ' (희귀 무기)<br><span class="tag">한 번만 살 수 있음</span>' : ''), '<button type="button" data-buy="' + p.id + '">' + Billing.price(p) + '</button>'); }
+      h += shCard('p:' + p.id, p.once ? 'gr2' : p.bonus ? 'gr1' : 'gr0', 'assets/eq/' + p.img + '.webp', p.name, '달조각 ' + p.moon.toLocaleString() + (p.bonus ? ' + 덤 ' + p.bonus : '') + (p.eq ? ' + ' + eqById(p.eq).name : ''), '<button type="button" data-buy="' + p.id + '">' + Billing.price(p) + '</button>'); }
     note = (Billing.native ? '' : window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform() ? '결제를 불러오는 중입니다. ' : '') + (Billing.native || (window.Capacitor && Capacitor.isNativePlatform && Capacitor.isNativePlatform()) ? '결제는 Google Play로 처리됩니다. 쓰지 않은 달조각은 구매 후 7일 안에 환불을 요청할 수 있습니다.' : '시험 모드: 실제 결제가 되지 않습니다.') + ' 달조각은 오늘의 임무, 별 모으기, 짝 맞추기에서도 얻습니다.';
   } else if (shopTab === 'eq') {
-    for (const e of EQ) { if (e.base) continue; const own = SAVE.eq[e.id], btn = own ? '<button type="button" disabled>가짐 · Lv ' + own + '</button>' : e.need && !e.cost ? '<button type="button" disabled>' + e.need + '</button>' : '<button type="button" data-eq="' + e.id + '"' + (canPay(e.cost) ? '' : ' disabled') + '>' + costTxt(e.cost) + '</button>';
-      h += card('g' + e.g, 'assets/eq/' + e.id + '.webp', e.name, SLOT[e.slot] + ' · ' + GN[e.g] + '<br>' + eqDesc(e, own || 1) + (!own && e.need && e.cost ? '<br><span class="tag">' + e.need + '</span>' : ''), btn); }
-    note = '장비는 한 번 사면 모든 캐릭터가 함께 쓸 수 있습니다. 끼는 곳은 캐릭터 고르는 화면의 장비 칸입니다. 옷은 한별·달래·나린이 입으면 겉모습도 바뀝니다.';
+    for (const e of EQ) { if (e.base) continue; const own = SAVE.eq[e.id], btn = own ? '<button type="button" disabled>가짐 · Lv ' + own + '</button>' : e.need && !e.cost ? '<span class="lock">' + e.need + '</span>' : '<button type="button" data-eq="' + e.id + '"' + (canPay(e.cost) ? '' : ' class="poor"') + '>' + costTxt(e.cost) + '</button>';
+      h += shCard('e:' + e.id, 'gr' + e.g, 'assets/eq/' + e.id + '.webp', e.name, SLOT[e.slot] + ' · ' + GN[e.g] + (!own && e.need && e.cost ? ' · ' + e.need : ''), btn); }
+    note = '장비는 한 번 사면 모든 캐릭터가 함께 씁니다. 끼는 곳은 캐릭터 고르는 화면의 장비 칸. 옷은 한별·달래·나린이 입으면 겉모습도 바뀝니다.';
   } else {
     CH.forEach((c, i) => { if (c.from === undefined) return; const own = SAVE.owned.includes(i), beat = SAVE.beaten.includes(c.from);
-      const btn = own ? '<button type="button" disabled>동료</button>' : (beat ? '<button type="button" data-hg="' + i + '"' + (SAVE.gold >= priceOf(i) ? '' : ' disabled') + '>골드 ' + priceOf(i).toLocaleString() + '</button>' : '') + '<button type="button" data-hm="' + i + '"' + (SAVE.moon >= moonPriceOf(i) ? '' : ' disabled') + '>달조각 ' + moonPriceOf(i) + '</button>';
-      h += card(own ? 'g1' : '', 'assets/' + c.img + '.webp', c.name, (c.from + 1) + '층 대장' + (own ? '' : beat ? ' · 이김' : ' · 아직 못 이김'), btn); });
+      const btn = own ? '<button type="button" disabled>동료</button>' : (beat ? '<button type="button" data-hg="' + i + '"' + (SAVE.gold >= priceOf(i) ? '' : ' class="poor"') + '>골드 ' + priceOf(i).toLocaleString() + '</button>' : '') + '<button type="button" data-hm="' + i + '"' + (SAVE.moon >= moonPriceOf(i) ? '' : ' class="poor"') + '>달 ' + moonPriceOf(i) + '</button>';
+      h += shCard('h:' + i, 'grh', 'assets/' + c.img + '.webp', c.name, (c.from + 1) + '층 대장' + (own ? '' : beat ? ' · 이김' : ' · 아직 못 이김'), btn); });
     note = '대장을 이기면 골드로 데려올 수 있고, 달조각으로는 바로 데려올 수 있습니다.';
   }
   $('shopList').innerHTML = h; $('shopNote').textContent = note;
 }
-document.querySelectorAll('.shop-tabs button').forEach(b => b.addEventListener('click', () => { shopTab = b.dataset.tab; renderShop(); }));
+document.querySelectorAll('#ovShop .shop-tabs button').forEach(b => b.addEventListener('click', () => { shopTab = b.dataset.tab; shopSel = null; shopSay(SHOP_TABSAY[shopTab]); renderShop(); $('shopList').scrollTop = 0; }));
+function shopBuy(b) {
+  const d = b.dataset, poor = () => { shopSay('앗, 판돈이 모자라네요. 엽전 좀 더 모아 오세요~'); sfx.hit && sfx.hit(); }, done = () => shopSay('거래 성립! 좋은 판이었어요~');
+  if (d.buy) { Billing.buy(PRODUCTS.find(p => p.id === d.buy)); return; }
+  if (d.eq) { const e = eqById(d.eq); if (SAVE.eq[e.id]) return; if (!canPay(e.cost)) return poor(); if (pay(e.cost)) { SAVE.eq[e.id] = 1; saveGame(); sfx.life(); done(); toast(e.name + '을(를) 샀습니다 · 「장비」에서 끼세요'); } }
+  else if (d.hg) { const i = +d.hg; if (SAVE.gold < priceOf(i)) return poor(); if (buyHero(i)) { done(); toast(CH[i].name + '이(가) 동료가 되었다!'); } }
+  else if (d.hm) { const i = +d.hm; if (SAVE.owned.includes(i)) return; if (SAVE.moon < moonPriceOf(i)) return poor(); SAVE.moon -= moonPriceOf(i); SAVE.owned.push(i); saveGame(); sfx.life(); done(); toast(CH[i].name + '이(가) 동료가 되었다!'); }
+}
 $('shopList').addEventListener('click', ev => {
-  const b = ev.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
-  if (d.buy) Billing.buy(PRODUCTS.find(p => p.id === d.buy));
-  else if (d.eq) { const e = eqById(d.eq); if (!SAVE.eq[e.id] && pay(e.cost)) { SAVE.eq[e.id] = 1; saveGame(); sfx.life(); toast(e.name + '을(를) 샀습니다 · 「장비」에서 끼세요'); } }
-  else if (d.hg) { const i = +d.hg; if (buyHero(i)) toast(CH[i].name + '이(가) 동료가 되었다!'); }
-  else if (d.hm) { const i = +d.hm; if (!SAVE.owned.includes(i) && SAVE.moon >= moonPriceOf(i)) { SAVE.moon -= moonPriceOf(i); SAVE.owned.push(i); saveGame(); sfx.life(); toast(CH[i].name + '이(가) 동료가 되었다!'); } }
-  renderShop(); refreshShop();
+  const cd = ev.target.closest('.card'); if (!cd) return; const key = cd.dataset.k;
+  if (shopSel !== key) {
+    shopSel = key; const f = shopInfo(key);
+    shopSay('<em>「' + f.name + '」</em><br>' + f.desc + '<br>' + SHOP_TAIL[shopTail++ % SHOP_TAIL.length]);
+    document.querySelectorAll('#shopList .card.sel').forEach(x => x.classList.remove('sel')); cd.classList.add('sel'); return;
+  }
+  const b = ev.target.closest('button') || cd.querySelector('.sh-bt button:not(:disabled)');
+  if (!b || b.disabled) { const lk = cd.querySelector('.lock'); shopSay(lk ? '이건 아직이에요~ ' + lk.textContent + '이면 들여 드릴게요.' : '이미 가지고 계신 물건이에요~'); return; }
+  shopBuy(b); renderShop(); refreshShop();
 });
 function closeShop() { $('ovShop').hidden = true; refreshShop(); if (!$('ovOver').hidden) reviveUI(); if (sel !== undefined) select(sel); }
 $('btnShop').addEventListener('click', () => openShop('moon')); $('btnShopX').addEventListener('click', closeShop);
