@@ -27,3 +27,24 @@ import re as _re
 _idx=open('release/www/index.html',encoding='utf-8').read()
 for _f in os.listdir('release/www/assets'):
     if _re.fullmatch(r'cutvh?\d+[a-z]?\.mp4',_f) and ("'"+_f[:-4]+"'") not in _idx: os.remove('release/www/assets/'+_f)
+# APK가 커서(130MB 넘음) 폰에서 받기가 안 됨(11/29) → 출시 사본만 줄임(원본 그림은 그대로)
+# 1) 이제 안 쓰는 글꼴(블랙한산스·고운돋움, 프리텐다드로 바꿈)  2) 큰 그림을 품질 80으로 다시 저장
+try:
+    from PIL import Image as _Im
+    import io as _io
+    _fd='release/www/assets/fonts/'
+    for _f in os.listdir(_fd):
+        if _f.startswith(('black-han-sans','gowun-dodum')): os.remove(_fd+_f)
+    _n0=_n1=0
+    for _f in os.listdir('release/www/assets'):
+        _p='release/www/assets/'+_f; _b=os.path.getsize(_p)
+        if _f.endswith('.jpg'): _fmt=('JPEG',dict(quality=80,optimize=True,progressive=True))
+        elif _f.endswith('.webp') and _b>=150000: _fmt=('WEBP',dict(quality=80,method=4))
+        else: continue
+        _im=_Im.open(_p); _o=_io.BytesIO(); (_im.convert('RGB') if _fmt[0]=='JPEG' else _im).save(_o,_fmt[0],**_fmt[1])
+        _n0+=_b
+        if _o.tell()<_b: open(_p,'wb').write(_o.getvalue()); _n1+=_o.tell()
+        else: _n1+=_b
+    print('그림 줄임: %.1fMB → %.1fMB'%(_n0/1e6,_n1/1e6))
+except ImportError:
+    print('PIL 없음: 그림 줄이기 건너뜀')
