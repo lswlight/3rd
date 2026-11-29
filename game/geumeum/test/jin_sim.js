@@ -6,7 +6,7 @@ const { chromium } = require('playwright');
   await p.addInitScript(() => { sessionStorage.setItem('geumeum-picked', '1'); localStorage.setItem('dokkaebi-save', JSON.stringify({ gold: 70, stars: {0:3}, tut: { all: 1, prologue: 1, r11: 3, arc13: 1, weak: 1, awake: 1, shield: 1, coRdy: 1 }, jin: { best: 0, runs: 0, tut: 1, clear: 0, got5: 0, free: { d: '', n: 0 }, use: {}, spd: 3 } })); });
   await p.goto(process.env.URL || 'file:///home/user/3rd/game/geumeum/dokkaebi-shooter.html'); await p.waitForTimeout(1500);
   const N = +(process.argv[2] || 20), P = process.argv[3] ? JSON.parse(process.argv[3]) : null, ONLY = process.env.ONLY ? process.env.ONLY.split(',').map(Number) : null; /* ONLY=5,10 이면 그 Stage만(새로 시작만) */
-  if (process.env.DBG) await p.evaluate(() => { window.DBG = 1; }); const r = await p.evaluate(({ N, P, ONLY }) => { const g = __game.jin; document.getElementById('ovCover').hidden = true; window.tone = () => {}; if (P) Object.assign(g.J13, P);
+  if (process.env.DBG) await p.evaluate(() => { window.DBG = 1; }); const r = await p.evaluate(({ N, P, ONLY }) => { const g = __game.jin; document.getElementById('ovCover').hidden = true; window.tone = () => {}; window.__jForkAuto = 1; /* ★4 갈림길: 짝 있으면 합체, 없으면 별 길 */ if (P) Object.assign(g.J13, P);
     const MUL = [0, 1, 1.8, 3.2, 5.5, 7.5, 10];
     const pow = u => (1 + (g.JCOST[u.ch] || 1) * 0.35) * MUL[u.star];
     function prep() { const J = __game.jin.J; J.guestPick = null; J.sealPick = null; J.askOpen = null; if (J.bagOpen && window.__jBagPick) { window.__bagN = (window.__bagN || 0) + 1; window.__jBagPick(J.lan <= 5 ? ['life', 'copy', 'root', 'lv', 'buff', 'coin'] : ['copy', 'root', 'lv', 'buff', 'coin', 'bind', 'roll', 'life']); }
