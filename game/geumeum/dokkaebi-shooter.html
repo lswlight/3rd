@@ -5829,7 +5829,7 @@ const JNEWBG2 = ['bgS26', 'bgS27', 'bgS28', 'bgS29', 'bgS30', 'bgS26h', 'bgS27h'
 JCHAP.boss.push(9600, 9800, 10000, 10200, 10600); JCHAP.join.push(34, 37, 38, 36, 35);
 JCHAP.tint.push('rgba(200,225,255,.12)', 'rgba(230,240,255,.12)', 'rgba(255,150,120,.10)', 'rgba(80,170,255,.12)', 'rgba(255,90,80,.12)');
 JCHAP.say.push(['구름 위 수련터에 칼바람이 분다.', '「무진이 칼자루에 손을 얹었다. 한 번에 벤다!」'], ['눈 덮인 숲, 범 발자국이 이어진다.', '「호연의 화살이 노린다. 몸을 낮춰!」'], ['한양 지붕 위로 포승줄이 날아든다.', '「홍비에게 잡히면 끝이다. 흩어져!」'], ['청룡이 바다를 가르며 솟구친다.', '「해련이 여의주를 들었다. 파도를 넘어라!」'], ['명부전에 심판의 저울이 기운다.', '「염라가 명부를 펼쳤다. 마지막 심판이다!」']);
-J13.k26 = 1; /* STAGE 26~30 요괴·대장 세기 배수(봇 시험으로 맞춤) */
+J13.k26 = 1.04; /* STAGE 26~30 요괴·대장 세기 배수(봇 시험으로 맞춤) */
 { const a = jFoeGen; jFoeGen = function () { a(); if (!J || !J.chap || J.tut || !J.foe || J.chap <= 25) return; for (const f of J.foe) { f.hp = Math.round(f.hp * J13.k26); f.atk *= J13.k26; } }; }
 window.__jBagPick = pref => { if (!J || !J.bagOpen) return null; const C = J.bagOpen.cards; let i = 0; if (pref) { const o = pref.map(k => C.findIndex(c => c.k === k)).filter(x => x >= 0); i = o.length ? o[0] : 0; } const c = C[i]; J.bagOpen = null; jBagApply(c); return c.k; }; /* 자동 시험용 */
 const JBAGC = i => ({ x: W / 2 - 186 + i * 128, y: 96, w: 116, h: 156 });
@@ -5911,11 +5911,13 @@ JST.pg = null;
   vw.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx, dy = e.clientY - sy, w = vw.clientWidth; sx = null; if (Math.abs(dx) > w * 0.08 && Math.abs(dx) > Math.abs(dy)) { moved = true; go(JST.pg + (dx < 0 ? 1 : -1)); } });
   vw.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true); }; }
 /* ---------- 기획 33 §8: 상점 카드 확률 = Stage 구간 · 이어가기 목숨 +1 ---------- */
-J13.lifeAdd = 1; J13.oddsOn = 0; J13.oddsMix = 1; /* Stage 구간 카드 확률은 사용자 결정 기다림(봇 시험에서 깸이 크게 떨어짐) */ /* 사용자 「너무 많이 준다」 +3 → +1 */
+J13.lifeAdd = 1; J13.oddsOn = 1; J13.oddsMix = 0.5; /* 카드 확률: 진 레벨 확률에 Stage 표를 Stage 1 0% → 30 50%로 서서히 섞음(사용자 11/30 「순차적으로」) */ /* 사용자 「너무 많이 준다」 +3 → +1 */
 const JODDS = [[35, 35, 25, 5, 0], [10, 30, 30, 25, 5], [5, 10, 30, 35, 20]]; /* Stage 1~9 · 10~19 · 20~30(EX) 1~5엽전 % */
-const jOddsNow = () => { if (!J.chap) return JODDS[2]; const b = J.chap >= 20 ? 2 : J.chap >= 10 ? 1 : 0; if (b === 2) return JODDS[2]; const t = 0.3 * Math.max(0, (J.night || 1) - 1) / Math.max(1, (JCHAP.nights || 7) - 1); return JODDS[b].map((v, i) => v * (1 - t) + JODDS[b + 1][i] * t); }; /* 뒤 Round로 갈수록 다음 구간 쪽으로 30%까지 섞음 */
-{ const a = jPick; jPick = function (lv, root) { if (!J || J.tut || !J13.oddsOn) return a(lv, root); const sv = JIN.odds[0], lvO = JIN.odds[Math.min(JIN.odds.length - 1, lv - 1)], m = J13.oddsMix; JIN.odds[0] = jOddsNow().map((v, i) => v * m + (lvO[i] || 0) * (1 - m)); try { return a(1, root); } finally { JIN.odds[0] = sv; } }; } /* 진 레벨 확률과 Stage 구간 확률을 oddsMix 비율로 섞음 */
+const jOddsNow = () => { const x = Math.max(0, Math.min(2, ((J.chap || JNST) - 1) / (JNST - 1) * 2)), b = Math.min(1, Math.floor(x)), t = x - b; return JODDS[b].map((v, i) => v * (1 - t) + JODDS[b + 1][i] * t); }; /* Stage 1 → 30 동안 1~9 표에서 20~30 표로 서서히 (EX = 30) */
+{ const a = jPick; jPick = function (lv, root) { if (!J || J.tut || !J13.oddsOn) return a(lv, root); const sv = JIN.odds[0], lvO = JIN.odds[Math.min(JIN.odds.length - 1, lv - 1)], m = J13.oddsMix * ((J.chap || JNST) - 1) / (JNST - 1); JIN.odds[0] = jOddsNow().map((v, i) => v * m + (lvO[i] || 0) * (1 - m)); try { return a(1, root); } finally { JIN.odds[0] = sv; } }; } /* 진 레벨 확률과 Stage 구간 확률을 oddsMix 비율로 섞음 */
 /* ---------- 기획 35: ★4 갈림길 — 별 길 / 짝 합체 (사용자 확정 11/29) ---------- */
+J13.oddRed = 0.115; J13.oddFull = 15; /* 카드 확률로 어려워진 만큼 요괴를 약하게: Stage 1 → oddFull 동안 0 → oddRed로 늘고 그 뒤 같음(봇 시험) */
+{ const a = jFoeGen; jFoeGen = function () { a(); if (!J || !J.chap || J.tut || !J.foe || !J13.oddsOn) return; const k = 1 - J13.oddRed * Math.min(1, (J.chap - 1) / (J13.oddFull - 1)); for (const f of J.foe) { f.hp = Math.round(f.hp * k); f.atk *= k; } }; }
 J13.fzK = 0.7; /* 합체 세기 = 재료들 ★4 세기 합 × fzK (봇 시험으로 맞춤) */
 const jFzSpecs = ch => JSPEC.filter(s => s.m.includes(ch));
 const jFzCost = s => s.m.reduce((t, c) => t + (JCOST[c] || 1), 0) * 2;
