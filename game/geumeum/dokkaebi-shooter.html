@@ -5922,6 +5922,8 @@ const jOddsNow = () => { const x = Math.max(0, Math.min(2, ((J.chap || JNST) - 1
 /* ---------- 기획 35: ★4 갈림길 — 별 길 / 짝 합체 (사용자 확정 11/29) ---------- */
 J13.oddRed = 0.115; J13.oddFull = 15; /* 카드 확률로 어려워진 만큼 요괴를 약하게: Stage 1 → oddFull 동안 0 → oddRed로 늘고 그 뒤 같음(봇 시험) */
 { const a = jFoeGen; jFoeGen = function () { a(); if (!J || !J.chap || J.tut || !J.foe || !J13.oddsOn) return; const k = 1 - J13.oddRed * Math.min(1, (J.chap - 1) / (J13.oddFull - 1)); for (const f of J.foe) { f.hp = Math.round(f.hp * k); f.atk *= k; } }; }
+J13.hardA = 1.065; J13.hardB = 1.085; J13.hardC = 1.08; J13.hardS = { 5: 1.01, 15: 0.97, 20: 1.03, 29: 1.015 }; /* hardS = Stage 하나만 더 곱함(봇 시험으로 튀는 곳 맞춤) */ /* 사용자 11/30 「통과 비율 10% 더 낮춰」: 요괴 세기 배수 Stage 1~10 = hardA, 11~25 = hardB, 26~30 = hardC (Stage 1은 1에서 시작해 서서히) */
+{ const a = jFoeGen; jFoeGen = function () { a(); if (!J || !J.chap || J.tut || !J.foe) return; const c = J.chap, k = (c <= 10 ? 1 + (J13.hardA - 1) * Math.min(1, (c + 1) / 6) : c <= 25 ? J13.hardB : J13.hardC) * ((J13.hardS || {})[c] || 1); for (const f of J.foe) { f.hp = Math.round(f.hp * k); f.atk *= Math.sqrt(k); } }; }
 J13.fzK = 0.7; /* 합체 세기 = 재료들 ★4 세기 합 × fzK (봇 시험으로 맞춤) */
 const jFzSpecs = ch => JSPEC.filter(s => s.m.includes(ch));
 const jFzCost = s => s.m.reduce((t, c) => t + (JCOST[c] || 1), 0) * 2;
