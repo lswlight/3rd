@@ -8,3 +8,9 @@
 1. 이 폴더를 호스팅에 올림(Cloudflare Pages·Netlify는 폴더 끌어다 놓기로 가능).
 2. 호스팅에서 사용자 도메인 `graftkorea.com` 추가.
 3. 도메인을 산 곳(가비아 등)의 DNS에 호스팅이 알려 주는 값(A 또는 CNAME)을 넣음.
+
+## game.graftkorea.com 에 이미 있는 것 (11/30 확인)
+- Worker `geumeum-site`(개발방 `game/geumeum/release/web/worker_game.js`)가 `game.graftkorea.com` 에 붙어 있다.
+  `/` 게임 소개·환불 안내(`/#refund`), `/privacy` 개인정보처리방침(`#delete`). Play Store 에 등록된 주소라 없애면 안 된다.
+- 그래서 이 사이트에 `#refund`(환불 안내·문의)와 `privacy.html`(같은 글)을 그대로 넣었다. Cloudflare Pages 는 `/privacy` 를 `privacy.html` 로 보여 준다.
+- 올리는 순서: Pages 프로젝트를 새로 만들어 `*.pages.dev` 에서 확인 → Worker 에서 `game.graftkorea.com` 도메인을 떼고 → Pages 에 붙인다. Worker 는 지우지 말고 두면 언제든 되돌릴 수 있다.
