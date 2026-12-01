@@ -14,7 +14,8 @@ const { chromium } = require('playwright');
         const benchFree = J.bench.some(x => !x);
         let i = J.shop.findIndex(c => c != null && own[c] && J.coin >= g.JCOST[c] && (benchFree || J.bench.some(u => u && u.ch === c && u.star === 1) || Object.values(J.board).some(u => u.ch === c && u.star === 1)));
         if (i < 0 && benchFree) { let best = -1, bc = 0; J.shop.forEach((c, k) => { if (c != null && J.coin >= g.JCOST[c] && g.JCOST[c] > bc && (J.coin - g.JCOST[c] >= 2 || loop > 3)) { bc = g.JCOST[c]; best = k; } }); i = best; }
-        if (i >= 0) g.jBuy(i); else if (J.lv < g.jLvMax() && J.coin >= (J.lv >= 10 ? g.J13.xpC[2] : J.lv >= 8 ? g.J13.xpC[1] : g.J13.xpC[0]) && Object.keys(J.board).length + J.bench.filter(Boolean).length >= g.jCap()) g.jXp(); else if (J.coin >= 3) g.jRoll(false); else break;
+        const nl = g.J13.nextLvCoins ? g.J13.nextLvCoins() : 0; /* 기획 38 봇: 엽전 ≥ 다음 레벨 값 + 2면 레벨, 아니면 돌리기 */
+        if (i >= 0) g.jBuy(i); else if (g.J13.nextLvCoins && J.lv < g.jLvMax() && nl > 0 && J.coin >= nl + 2) { while (g.J13.nextLvCoins() > 0 && J.coin >= 4 && J.lv < g.jLvMax()) { const l0 = J.lv; g.jXp(); if (J.lv > l0) break; } } else if (!g.J13.nextLvCoins && J.lv < g.jLvMax() && J.coin >= (J.lv >= 10 ? g.J13.xpC[2] : J.lv >= 8 ? g.J13.xpC[1] : g.J13.xpC[0]) && Object.keys(J.board).length + J.bench.filter(Boolean).length >= g.jCap()) g.jXp(); else if (J.coin >= 3) g.jRoll(false); else break;
         if (J.coin === c0) break; }
       // 배치: 힘 센 순으로 cap명, 막는·베는은 앞(c=2), 쏘는은 뒤
       const all = [...Object.values(J.board), ...J.bench.filter(Boolean)].sort((a, b) => pow(b) - pow(a)); const cap = g.jCap(), on = all.slice(0, cap), off = all.slice(cap);
@@ -23,14 +24,14 @@ const { chromium } = require('playwright');
       const put = (u, cols) => { for (const s of slots) if (!used.has(s) && cols.includes(+s[0])) { used.add(s); J.board[s] = u; return true; } return false; };
       for (const u of front) put(u, [2, 1, 0]) || put(u, [0, 1, 2]); for (const u of back) put(u, [0, 1]) || put(u, [2]);
       J.bench = Array(6).fill(null); off.sort((a, b) => pow(b) - pow(a)).forEach((u, k) => { if (k < 6) J.bench[k] = u; else g.jSell(u); }); }
-    function playStage() {  let bossLost = 0, bossN = 0;
-      for (let guard = 0; guard < 30; guard++) { const J = __game.jin.J; if (J.phase === 'over') break; prep(); const isBoss = J.night === g.JCHAP.bossR; g.jStart(); J.sortie = null; let s = 0; while (__game.jin.J.phase === 'fight' && s++ < 2500) { __game.jin.J.sortie = null; g.jUpd(1 / 20); }
+    function playStage() {  let bossLost = 0, bossN = 0, left = 0, rn = 0;
+      for (let guard = 0; guard < 30; guard++) { const J = __game.jin.J; if (J.phase === 'over') break; prep(); left += J.coin; rn++; const isBoss = J.night === g.JCHAP.bossR; g.jStart(); J.sortie = null; let s = 0; while (__game.jin.J.phase === 'fight' && s++ < 2500) { __game.jin.J.sortie = null; g.jUpd(1 / 20); }
         if (window.__dbg) window.__dbg.push([J.chap, J.night, isBoss, __game.jin.J.win, __game.jin.J.lan, Object.keys(J.board).length, J.coin, J.lv, (J.foe||[]).length, Math.round((J.foe||[]).reduce((a,f)=>a+f.hp,0)), Math.round(__game.jin.J.ft)]); if (isBoss) { bossN++; if (!__game.jin.J.win) bossLost++; } if (__game.jin.J.phase === 'result') g.jNext(); }
-      return { clear: !!__game.jin.J.clear, bossLost, bossN, lan: __game.jin.J.lan }; }
+      return { clear: !!__game.jin.J.clear, bossLost, bossN, lan: __game.jin.J.lan, coin: __game.jin.J.coin, left: rn ? left / rn : 0, lv: __game.jin.J.lv }; }
     const out = { fresh: [], cont: [] }; if (window.DBG) { window.__dbg = []; for (const k of [1, 5]) { g.jNewChap(k); playStage(); } return window.__dbg; }
-    for (let k = 1; k <= 30; k++) { if (ONLY && !ONLY.includes(k)) { out.fresh.push([k, '-', '-']); continue; } let w = 0, bl = 0, bn = 0; for (let n = 0; n < N; n++) { g.jNewChap(k); const res = playStage(); if (res.clear) w++; bl += res.bossLost; bn += res.bossN; } out.fresh.push([k, Math.round(w / N * 100), bn ? Math.round(bl / bn * 100) : 0]); }
+    for (let k = 1; k <= 30; k++) { if (ONLY && !ONLY.includes(k)) { out.fresh.push([k, '-', '-']); continue; } let w = 0, bl = 0, bn = 0, ce = 0, cl = 0, lv = 0; for (let n = 0; n < N; n++) { g.jNewChap(k); const res = playStage(); if (res.clear) w++; bl += res.bossLost; bn += res.bossN; ce += res.coin; cl += res.left; lv += res.lv; } out.fresh.push([k, Math.round(w / N * 100), bn ? Math.round(bl / bn * 100) : 0, (ce / N).toFixed(1), (cl / N).toFixed(2), (lv / N).toFixed(1)]); }
     // 이어가기: 1부터 연속, 각 Stage 도달 판에서 깬 비율
     const reach = Array(31).fill(0), win = Array(31).fill(0); for (let n = 0; n < (ONLY ? 0 : N); n++) { g.jNewChap(1); for (let k = 1; k <= 30; k++) { reach[k]++; const res = playStage(); if (!res.clear) break; win[k]++; if (k < 30) g.jContinue(); } }
     for (let k = 1; k <= 30; k++) out.cont.push([k, reach[k], reach[k] ? Math.round(win[k] / reach[k] * 100) : 0]); out.bags = window.__bagN || 0; return out; }, { N, P, ONLY });
-  if (process.env.DBG) { console.log(r.map(x => x.join(' ')).join('\n')); await b.close(); return; } console.log('Stage | 새로 시작 깸% | 보스 패배% || 이어가기 도달 | 깸%'); for (let i = 0; i < 30; i++) console.log((i + 1) + ' | ' + r.fresh[i][1] + ' | ' + r.fresh[i][2] + ' || ' + r.cont[i][1] + ' | ' + r.cont[i][2]);
+  if (process.env.DBG) { console.log(r.map(x => x.join(' ')).join('\n')); await b.close(); return; } console.log('Stage | 새로 시작 깸% | 보스 패배% || 이어가기 도달 | 깸%'); for (let i = 0; i < 30; i++) console.log((i + 1) + ' | ' + r.fresh[i][1] + ' | ' + r.fresh[i][2] + ' || ' + r.cont[i][1] + ' | ' + r.cont[i][2] + ' || 끝엽전 ' + r.fresh[i][3] + ' | 준비후남은 ' + r.fresh[i][4] + ' | Lv ' + r.fresh[i][5]);
   console.log('bags opened', r.bags); console.log('errors', errs.slice(0, 3)); await b.close(); })();
