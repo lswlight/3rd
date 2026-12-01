@@ -6115,6 +6115,14 @@ J13.oddsAt = lv => { const sv = J.lv; const lvO = JIN.odds[Math.min(JIN.odds.len
     ctx.fillStyle = 'rgba(12,8,4,.78)'; ctx.fillRect(44, 284, 166, 11); ctx.font = '700 8px ' + FONT_UI; ctx.textBaseline = 'middle'; ctx.textAlign = 'left'; let x = 47; ctx.fillStyle = '#ffe9b0'; ctx.fillText('Lv' + J.lv, x, 290); x += ctx.measureText('Lv' + J.lv).width + 5;
     o.forEach((v, i) => { ctx.fillStyle = col[i]; ctx.fillText(v + '', x, 290); x += ctx.measureText(v + '').width + 6; }); if (n) { ctx.font = '500 7px ' + FONT_UI; ctx.fillStyle = '#a89a80'; ctx.fillText('→ 다음 ' + n.join('·'), x + 1, 290); }
   } finally { ctx.restore(); } }; }
+/* ---------- 카드 수 한도 = ★6 기준 16장 (사용자 12/1): 짝 합체에 쓰여 사라진 카드도 센다 ---------- */
+J13.pool = [0, 16, 16, 16, 16, 16]; /* 비용과 상관없이 캐릭터마다 16장(★1 → ★6에 드는 수) */
+const JSV = { 1: 1, 2: 2, 3: 4, 4: 8, 5: 12, 6: 16 };
+const jOwnV = () => { const m = {}; for (const u of jAllUnits()) if (u && !u.fz && !u.yk && u.id !== -1) m[u.ch] = (m[u.ch] || 0) + (JSV[u.star] || 0); return m; };
+const jSpendWrap = f => function (...A) { const v0 = jOwnV(); const r = f.apply(this, A); if (J) { const v1 = jOwnV(); J.spent = J.spent || {}; for (const c in v0) { const d = v0[c] - (v1[c] || 0); if (d > 0) J.spent[c] = (J.spent[c] || 0) + d; } } return r; };
+jForkPick = jSpendWrap(jForkPick); jFzManual = jSpendWrap(jFzManual); /* 짝 합체로 들어간 카드(자기 ★3×2, 짝 상대 ★3)는 다시 안 나옴 */
+{ const a = jPick; jPick = function (lv, root) { for (let i = 0; i < 20; i++) { const c = a(lv, root); if (J13.cardLeft(c) > 0) return c; } return a(lv, root); }; }
+J13.cardLeft = c => { const v = jOwnV()[c] || 0, sp = (J && J.spent && J.spent[c]) || 0, sh = (J && J.shop || []).filter(x => x === c).length; return J13.pool[JCOST[c] || 1] - v - sp - sh; };
 /* ---------- 그믐의 맹세 (기획 8의 3): 스스로 고르는 어려움. 일반 층과 그믐의 탑 모두에 걸린다. 첫 결말 뒤에 열린다 ---------- */
 const OATHS = [ // [id, 이름, 최대 단계, 단계당 점수, 효과]
   ['hp', '단단한 요괴', 3, 1, '적 체력 +20%씩'],
