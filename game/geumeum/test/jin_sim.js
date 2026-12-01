@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
   if (process.env.DBG) await p.evaluate(() => { window.DBG = 1; }); const r = await p.evaluate(({ N, P, ONLY }) => { const g = __game.jin; document.getElementById('ovCover').hidden = true; window.tone = () => {}; window.__jForkAuto = 1; /* ★4 갈림길: 짝 있으면 합체, 없으면 별 길 */ if (P) Object.assign(g.J13, P);
     const MUL = [0, 1, 1.8, 3.2, 5.5, 7.5, 10];
     const pow = u => (1 + (g.JCOST[u.ch] || 1) * 0.35) * MUL[u.star];
-    function prep() { const J = __game.jin.J; J.guestPick = null; J.sealPick = null; J.askOpen = null; if (J.bagOpen && window.__jBagPick) { window.__bagN = (window.__bagN || 0) + 1; window.__jBagPick(J.lan <= 5 ? ['life', 'copy', 'root', 'lv', 'buff', 'coin'] : ['copy', 'root', 'lv', 'buff', 'coin', 'bind', 'roll', 'life']); }
+    function prep() { const J = __game.jin.J; J.guestPick = null; J.sealPick = null; J.askOpen = null; if (J.bagOpen && window.__jBagPick) { window.__bagN = (window.__bagN || 0) + 1; window.__jBagPick(J.lan <= 5 ? ['life', 'copy', 'eq', 'root', 'lv', 'buff', 'coin'] : ['copy', 'eq', 'root', 'lv', 'buff', 'coin', 'bind', 'roll', 'life']); }
       for (let loop = 0; loop < 30; loop++) { const c0 = J.coin; const own = {}; for (const u of [...Object.values(J.board), ...J.bench.filter(Boolean)]) own[u.ch] = (own[u.ch] || 0) + 1;
         const benchFree = J.bench.some(x => !x);
         let i = J.shop.findIndex(c => c != null && own[c] && J.coin >= g.JCOST[c] && (benchFree || J.bench.some(u => u && u.ch === c && u.star === 1) || Object.values(J.board).some(u => u.ch === c && u.star === 1)));
@@ -23,6 +23,7 @@ const { chromium } = require('playwright');
       const slots = []; for (const c of [2, 1, 0]) for (const r of [2, 1, 3, 0, 4]) slots.push(c + ',' + r); const used = new Set();
       const put = (u, cols) => { for (const s of slots) if (!used.has(s) && cols.includes(+s[0])) { used.add(s); J.board[s] = u; return true; } return false; };
       for (const u of front) put(u, [2, 1, 0]) || put(u, [0, 1, 2]); for (const u of back) put(u, [0, 1]) || put(u, [2]);
+      for (const u of off) if (u.eq) { (J.eqBag = J.eqBag || []).push(u.eq); u.eq = null; } if (window.__jEqAuto) window.__jEqAuto(); /* 기획 39 봇: 장비는 공격력 높은 캐릭터부터 */
       J.bench = Array(6).fill(null); off.sort((a, b) => pow(b) - pow(a)).forEach((u, k) => { if (k < 6) J.bench[k] = u; else g.jSell(u); }); }
     function playStage() {  let bossLost = 0, bossN = 0, left = 0, rn = 0;
       for (let guard = 0; guard < 30; guard++) { const J = __game.jin.J; if (J.phase === 'over') break; prep(); left += J.coin; rn++; const isBoss = J.night === g.JCHAP.bossR; g.jStart(); J.sortie = null; let s = 0; while (__game.jin.J.phase === 'fight' && s++ < 2500) { __game.jin.J.sortie = null; g.jUpd(1 / 20); }
