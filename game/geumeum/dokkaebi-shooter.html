@@ -5931,7 +5931,7 @@ J13.fzK = 0.7; /* 합체 세기 = 재료들 ★4 세기 합 × fzK (봇 시험�
 const jFzSpecs = ch => JSPEC.filter(s => s.m.includes(ch));
 const jFzCost = s => s.m.reduce((t, c) => t + (JCOST[c] || 1), 0) * (J13.fzCostK || 2);
 const jFzFind = (c, ex) => { const L = []; for (const [k, u] of Object.entries(J.board)) if (u.ch === c && u.star >= 3 && !u.fz && !(ex || []).includes(u)) L.push(['b', k, u]); J.bench.forEach((u, i) => { if (u && u.ch === c && u.star >= 3 && !u.fz && !(ex || []).includes(u)) L.push(['s', i, u]); }); return L.sort((x, y) => (x[0] === 's' ? 0 : 1) - (y[0] === 's' ? 0 : 1) || x[2].star - y[2].star); }; /* 대기석·낮은 별부터 */
-const jFzOk = (ch, s) => s.m.filter(c => c !== ch).every(c => jFzFind(c).length) && J.coin >= jFzCost(s);
+const jFzOk = (ch, s) => jFzRoom() && s.m.filter(c => c !== ch).every(c => jFzFind(c).length) && J.coin >= jFzCost(s);
 const jFzVal = u => Math.max(1, Math.round(((JCOST[u.ch] || 1) * 8 + u.fz.m.filter(c => c !== u.ch).reduce((t, c) => t + (JCOST[c] || 1) * 4, 0) + (u.fzPaid || 0)) / 2)); /* 팔면 재료 값 절반 */
 { const a = jMerge; jMerge = function (ch) { if (!J || J.tut) return a(ch); const three = jAllUnits().filter(u => u.ch === ch && u.star === 3 && !u.fz);
   if (three.length >= 2 && jFzSpecs(ch).length && !(J.forkGo || {})[ch]) { three.forEach(u => { u.star = -3; }); try { a(ch); } finally { three.forEach(u => { u.star = 3; }); } if (!J.fork) { J.fork = { ch, t: 0 }; if (window.__jForkAuto) jForkPick('auto'); } return; }
@@ -5967,7 +5967,7 @@ function jForkRects() { const F = J.fork, S = jFzSpecs(F.ch), R = { star: { x: J
     const st = R.star; ctx.fillStyle = '#2f6e4a'; ctx.fillRect(st.x, st.y, st.w, st.h); ctx.strokeStyle = '#9fe0b0'; ctx.strokeRect(st.x, st.y, st.w, st.h); text('① 별 길 ★4→★6', st.x + st.w / 2, st.y + 20, 12, '#fff2d8', 'center');
     for (const o of R.sp) { const s = o.s, r = o.r, ok = jFzOk(ch, s), lack = s.m.filter(c => c !== ch && !jFzFind(c).length); ctx.globalAlpha = ok ? 1 : 0.55; ctx.fillStyle = ok ? '#7a1f17' : '#3a3030'; ctx.fillRect(r.x, r.y, r.w, r.h); ctx.strokeStyle = ok ? '#ffd76a' : '#7a6a60'; ctx.strokeRect(r.x, r.y, r.w, r.h);
       s.m.forEach((c, i) => { const fx = r.x + 6 + i * 26; ctx.save(); ctx.beginPath(); ctx.arc(fx + 20, r.y + 28, 20, 0, TAU); ctx.clip(); jCover(c, look(c).cut, fx, r.y + 8, 40, 40); ctx.restore(); ctx.strokeStyle = '#fff4c8'; ctx.beginPath(); ctx.arc(fx + 20, r.y + 28, 20, 0, TAU); ctx.stroke(); });
-      const tx = r.x + 12 + s.m.length * 26 + 22; text('② 짝 합체 「' + s.n + '」', tx, r.y + 22, 11, '#ffe9a0'); text(lack.length ? jFzLack(ch, s) : J.coin < jFzCost(s) ? '엽전 ' + jFzCost(s) + ' 필요(모자람)' : '진 엽전 ' + jFzCost(s), tx, r.y + 40, 10, lack.length ? '#ffb0a0' : '#e8d8b8'); ctx.globalAlpha = 1; }
+      const tx = r.x + 12 + s.m.length * 26 + 22; text('② 짝 합체 「' + s.n + '」', tx, r.y + 22, 11, '#ffe9a0'); text(!jFzRoom() ? jFzRoomTxt() : lack.length ? jFzLack(ch, s) : J.coin < jFzCost(s) ? '엽전 ' + jFzCost(s) + ' 필요(모자람)' : '진 엽전 ' + jFzCost(s), tx, r.y + 40, 10, lack.length ? '#ffb0a0' : '#e8d8b8'); ctx.globalAlpha = 1; }
     if (!R.sp.length) text('특별 짝이 없는 캐릭터', B.x + 268, B.y + 90, 11, '#cdb890', 'center');
     const l = R.later; ctx.fillStyle = '#3a2a20'; ctx.fillRect(l.x, l.y, l.w, l.h); ctx.strokeStyle = '#c8a060'; ctx.strokeRect(l.x, l.y, l.w, l.h); text('③ 나중에', l.x + l.w / 2, l.y + 16, 11, '#e8d8b8', 'center');
   } finally { ctx.restore(); } }; }
@@ -6071,8 +6071,8 @@ function jBook(pg, sel) { if (!document.getElementById('jbcss')) { const st = do
   jinOv.querySelector('[data-bx]').onclick = () => { jinOv.classList.remove('book'); if (typeof jStageMenu === 'function') jStageMenu(); else jinMenu(); }; }
 /* ---------- 기획 37 §4: 원할 때 짝 합체(정보 창 버튼 → 합체 준비 창) — 사용자 11/30 ---------- */
 const jSelfMat = ch => { const L = []; for (const [k, u] of Object.entries(J.board)) if (u.ch === ch && !u.fz && u.star >= 3) L.push(['b', k, u]); J.bench.forEach((u, i) => { if (u && u.ch === ch && !u.fz && u.star >= 3) L.push(['s', i, u]); }); const big = L.filter(x => x[2].star >= 4).sort((a, b) => a[2].star - b[2].star)[0], t3 = L.filter(x => x[2].star === 3); return big ? [big] : t3.length >= 2 ? t3.slice(0, 2) : null; }; /* ★4 이상 한 장 = ★3 두 장 몫 */
-const jFzReady = (ch, s) => !!jSelfMat(ch) && s.m.filter(c => c !== ch).every(c => jFzFind(c).length) && J.coin >= jFzCost(s);
-const jFzAny = ch => jFzSpecs(ch).some(s => jFzReady(ch, s));
+const jFzReady = (ch, s) => s.big ? jBigReady(s) : jFzRoom() && !!jSelfMat(ch) && s.m.filter(c => c !== ch).every(c => jFzFind(c).length) && J.coin >= jFzCost(s);
+const jFzAny = ch => jFzSpecs(ch).concat(jBigSpecs(ch)).some(s => jFzReady(ch, s));
 function jFzManual(ch, s) { if (!jFzReady(ch, s)) return jToast('짝 합체 재료가 모자랍니다'); const mine = jSelfMat(ch), keep = mine.find(x => x[0] === 'b') || mine[0], used = mine.map(x => x[2]), gone = mine.filter(x => x !== keep);
   for (const c of s.m) if (c !== ch) { const x = jFzFind(c, used)[0]; used.push(x[2]); gone.push(x); }
   for (const g of gone) { if (g[0] === 'b') delete J.board[g[1]]; else J.bench[g[1]] = null; }
@@ -6184,6 +6184,41 @@ JBK2.push(['진법 장비', 'eq']); JBK2T.push(['장비', JBK2.length - 1]);
     + '<div style="color:#e0c890">얻기: 보따리 카드(금 보따리는 꼭 1장) · 장비 칸 최대 6 · 캐릭터를 눌러 정보 창에서 끼우기/빼기 · 1명당 1개 · 짝 합체 캐릭터는 못 낌 · 팔거나 재료로 쓰면 장비 칸으로 돌아와요 · 판이 끝나면 사라져요</div></div>']; }; }
 window.__jBagCards = b => jBagCards(b); /* 시험용 */
 window.__jEqAuto = () => { if (!J) return; const B = jEqBag(); if (!B.length) return; const U = Object.values(J.board).filter(u => u && !u.yk && !u.fz && !u.eq).map(u => [u, jUnitStats(u).atk]).sort((p, q) => q[1] - p[1]); for (const [u] of U) { if (!B.length) break; u.eq = B.shift(); } }; /* 시험 봇: 공격력 높은 캐릭터부터 */
+/* ---------- 기획 39 §4: 짝 합체 최대 수(Stage 1~10: 2 · 11~20: 3 · 21~30: 4) + 큰 합체(5엽전 중심 ★5 + 짝 ★2) — 사용자 12/1 ---------- */
+J13.fzMax = [[10, 2], [20, 3], [99, 4]]; J13.fzKBig = 0.75;
+function jFzCap() { const k = (J && J.chap) || 1; return (J13.fzMax.find(x => k <= x[0]) || [0, 4])[1]; }
+function jFzCount() { return J ? jAllUnits().filter(u => u && u.fz).length : 0; }
+function jFzRoom() { return !J || J.tut || jFzCount() < jFzCap(); }
+function jFzRoomTxt() { return '이 Stage 합체는 ' + jFzCap() + '명까지'; }
+const JBIG = [{ n: '달빛 삼인', m: [0, 1, 2], core: 0 }, { n: '도깨비 한집안', m: [12, 3, 10], core: 12 }, { n: '명부 삼인', m: [35, 22, 13], core: 35 }, { n: '오작교', m: [0, 18], core: 0 }].map(o => Object.assign(o, { big: 1 }));
+function jBigSpecs(ch) { return JBIG.filter(s => s.m.includes(ch)); }
+function jBigMat(s) { const U = jAllUnits().filter(u => u && !u.fz && !u.yk), used = [], out = []; for (const c of s.m) { const need = c === s.core ? 5 : 2, L = U.filter(u => u.ch === c && u.star >= need && !used.includes(u)).sort((a, b) => a.star - b.star); if (!L.length) return null; used.push(L[0]); out.push(L[0]); } return out; }
+function jBigReady(s) { return jFzRoom() && !!jBigMat(s) && J.coin >= jFzCost(s); }
+function jBigManual0(s) { const M = jBigMat(s); if (!M || !jBigReady(s)) return jToast(jFzRoom() ? '큰 합체 재료가 모자랍니다' : jFzRoomTxt()); const keep = M[0];
+  for (const u of M.slice(1)) { for (const k in J.board) if (J.board[k] === u) delete J.board[k]; const i = J.bench.indexOf(u); if (i >= 0) J.bench[i] = null; }
+  const cost = jFzCost(s); J.coin -= cost; Object.assign(keep, { star: 4, fz: { n: s.n, m: s.m.slice(), big: 1 }, fzPaid: cost }); for (const c of s.m) { needImg(AWK2.spr[c] || look(c).img); needImg(look(c).cut); }
+  J.fx.push({ k: 'merge', ch: s.core, st: 4, t: 0 }); J.starTxt = { s: '큰 합체! 「' + s.n + '」', st: 4, t: 0, d: 1.6 }; tone(523, 0.3, 'sine', 0.08); tone(784, 0.3, 'sine', 0.07, 0, 0.1); tone(1047, 0.5, 'sine', 0.07, 0, 0.2); tone(1568, 0.6, 'sine', 0.05, 0, 0.35); jToast('큰 합체! 「' + s.n + '」'); }
+const jBigManual = jSpendWrap(jEqWrap(jBigManual0)); /* 카드 수 한도·장비 돌려받기도 함께 */
+{ const a = jFzManual; jFzManual = function (ch, s) { if (s && s.big) return jBigManual(s); if (!jFzRoom()) return jToast(jFzRoomTxt()); return a(ch, s); }; }
+{ const a = jForkPick; jForkPick = function (c) { if (c && c !== 'star' && c !== 'later' && c !== 'auto' && !jFzRoom()) return jToast(jFzRoomTxt()); return a(c); }; }
+{ const a = jUnitStats; jUnitStats = function (u) { if (!u || !u.fz || !u.fz.big) return a(u); const k = J13.fzK; J13.fzK = J13.fzKBig; try { return a(u); } finally { J13.fzK = k; } }; }
+/* 큰 합체 표시: 무지개빛 테두리 + 「큰 합체」 */
+{ const a = jUnitSpr; jUnitSpr = function (u, x, y, sc, al) { a(u, x, y, sc, al); if (!u || !u.fz || !u.fz.big || y >= JB.uiY) return; ctx.save(); ctx.globalAlpha = al == null ? 1 : al; ctx.lineWidth = 3; for (let i = 0; i < 6; i++) { ctx.strokeStyle = 'hsl(' + ((G.time * 120 + i * 60) % 360) + ',95%,62%)'; ctx.beginPath(); ctx.ellipse(x, y + 7 * sc, 33 * sc, 9.5 * sc, 0, i * TAU / 6, (i + 1) * TAU / 6); ctx.stroke(); } ctx.restore(); text('큰 합체', x, y - 78 * sc, 9, 'hsl(' + ((G.time * 120) % 360) + ',95%,72%)', 'center'); }; }
+/* 합체 준비 창: 일반(★3+★3) 줄 + 큰 합체 줄 */
+Object.assign(JFZP, { y: 12, h: 336 });
+jFzPanelRows = function (ch) { return jFzSpecs(ch).slice(0, 3).concat(jBigSpecs(ch)).slice(0, 4).map((s, i) => ({ s, r: { x: JFZP.x + 12, y: JFZP.y + 36 + i * 70, w: JFZP.w - 24, h: 64 }, go: { x: JFZP.x + JFZP.w - 84, y: JFZP.y + 52 + i * 70, w: 64, h: 30 } })); };
+jDrawFzPanel = function () { const F = J.fzPanel, ch = F.ch, B = JFZP, room = jFzRoom(); ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(0, 0, W, H); ctx.fillStyle = 'rgba(26,16,34,.98)'; ctx.fillRect(B.x, B.y, B.w, B.h); ctx.strokeStyle = '#c89aff'; ctx.lineWidth = 2; ctx.strokeRect(B.x, B.y, B.w, B.h);
+  text(CH[ch].name + ' · 짝 합체 준비', B.x + 14, B.y + 22, 15, '#ffd76a'); text('✕', B.x + B.w - 18, B.y + 22, 15, '#fff2d8', 'center'); text('진 엽전 ' + J.coin + ' · 합체 ' + jFzCount() + '/' + jFzCap() + '명', B.x + B.w - 40, B.y + 22, 11, room ? '#ffe9a0' : '#ff8a8a', 'right');
+  for (const o of jFzPanelRows(ch)) { const s = o.s, r = o.r, ok = jFzReady(ch, s), big = !!s.big; ctx.fillStyle = ok ? (big ? 'rgba(60,40,100,.9)' : 'rgba(90,30,70,.85)') : 'rgba(40,32,44,.85)'; ctx.fillRect(r.x, r.y, r.w, r.h); ctx.strokeStyle = ok ? (big ? 'hsl(' + ((G.time * 120) % 360) + ',90%,70%)' : '#ffb0e0') : '#6a5a70'; ctx.lineWidth = big ? 2 : 1; ctx.strokeRect(r.x, r.y, r.w, r.h); ctx.lineWidth = 1;
+    text((big ? '큰 합체 ' : '') + '「' + s.n + '」' + (big ? ' · 세기 ' + J13.fzKBig + '배' : ''), r.x + 8, r.y + 15, 11, big ? '#d8c8ff' : '#ffb0e0'); let x = r.x + 8;
+    const M = big ? jBigMat(s) : null, items = s.m.map(c => { const st = jHaveStar(c); if (big) { const need = c === s.core ? 5 : 2, okc = jAllUnits().some(u => u && !u.fz && u.ch === c && u.star >= need); return { c, okc, need: '★' + need + (need === 2 ? ' 이상' : ''), now: st ? '지금 ★' + st : '없음' }; } const self = c === ch, okc = self ? !!jSelfMat(ch) : !!jFzFind(c).length; return { c, okc, need: self ? '★3×2 또는 ★4+' : '★3 이상', now: st ? '지금 ★' + st : '없음' }; });
+    const step = s.m.length >= 3 ? 96 : 106; for (const it of items) { jFaceDot(it.c, x + 12, r.y + 37, 11, !it.okc); text((it.okc ? '✔ ' : '✖ ') + it.need, x + 27, r.y + 33, 9, it.okc ? '#9fe0b0' : '#ff8a8a'); text(it.now, x + 27, r.y + 45, 8, '#cdb8d8'); x += step; }
+    const cost = jFzCost(s), cok = J.coin >= cost; text((cok ? '✔ ' : '✖ ') + '엽전 ' + cost, o.go.x - 8, r.y + 15, 10, cok ? '#9fe0b0' : '#ff8a8a', 'right'); if (!room) text(jFzRoomTxt(), r.x + 8, r.y + 59, 9, '#ff8a8a');
+    const g = o.go; ctx.fillStyle = ok ? (big ? '#6a40c0' : '#c0306a') : '#5a5060'; ctx.fillRect(g.x, g.y, g.w, g.h); ctx.strokeStyle = ok ? '#ffe0f0' : '#7a7080'; ctx.strokeRect(g.x, g.y, g.w, g.h); text(room ? '합체' : '잠김', g.x + g.w / 2, g.y + 20, 13, ok ? '#fff' : '#a8a0b0', 'center'); }
+  text('재료는 진판·대기석 어디서든 · 합체하면 더 못 올림 · ' + jFzRoomTxt(), B.x + B.w / 2, B.y + B.h - 8, 9, '#cdb890', 'center'); };
+/* 진법 책 짝 합체 장에 큰 합체 한 줄 */
+{ const a = jBookCard; jBookCard = function (i, sel) { const P = a(i, sel); if (JBK2[i][1] === 'fz' && P.length === 3) P[2] += '<div style="width:100%;margin-top:1cqw;padding:.8cqw 1.2cqw;background:rgba(60,40,110,.7);border:.2cqw solid #c8b0ff;border-radius:.8cqw;text-align:left;font:500 2.1cqw/1.45 Pretendard,sans-serif;color:#fff2d8">🌈 <b style="color:#d8c8ff">큰 합체</b> 5엽전 중심 ★5 + 짝 ★2 → 세기 ' + J13.fzKBig + '배(일반 ' + J13.fzK + '배) · 달빛 삼인·도깨비 한집안·명부 삼인·오작교 · 합체 수: Stage 1~10 2명 · 11~20 3명 · 21~30 4명</div>'; return P; }; }
+window.__jBigAuto = () => { if (!J) return; for (const s of JBIG) if (jBigReady(s)) jBigManual(s); }; /* 시험 봇 */
 /* ---------- 그믐의 맹세 (기획 8의 3): 스스로 고르는 어려움. 일반 층과 그믐의 탑 모두에 걸린다. 첫 결말 뒤에 열린다 ---------- */
 const OATHS = [ // [id, 이름, 최대 단계, 단계당 점수, 효과]
   ['hp', '단단한 요괴', 3, 1, '적 체력 +20%씩'],
