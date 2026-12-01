@@ -6124,6 +6124,16 @@ const jSpendWrap = f => function (...A) { const v0 = jOwnV(); const r = f.apply(
 jForkPick = jSpendWrap(jForkPick); jFzManual = jSpendWrap(jFzManual); /* 짝 합체로 들어간 카드(자기 ★3×2, 짝 상대 ★3)는 다시 안 나옴 */
 { const a = jPick; jPick = function (lv, root) { for (let i = 0; i < 20; i++) { const c = a(lv, root); if (J13.cardLeft(c) > 0) return c; } return a(lv, root); }; }
 J13.cardLeft = c => { const v = jOwnV()[c] || 0, sp = (J && J.spent && J.spent[c]) || 0, sh = (J && J.shop || []).filter(x => x === c).length; return J13.pool[JCOST[c] || 1] - v - sp - sh; };
+/* ---------- 기획 38 §6: 상점 카드 고르기 (사용자 12/1) ---------- */
+J13.shopMax = 2; J13.pairW = 2; J13.fzW = 0.25; /* 한 상점 같은 캐릭터 최대 2장 · 짝 상대 2배 · 짝 합체에 쓰인 캐릭터 1/4 · ★6 캐릭터는 안 나옴 */
+J13.pickW = (c, U) => { if (U.some(u => u.ch === c && !u.fz && u.star >= 6)) return 0; if (U.some(u => u.fz && u.fz.m && u.fz.m.includes(c))) return J13.fzW;
+  if (U.some(u => !u.fz && u.star >= 2 && u.ch !== c && jPartners(u.ch).includes(c)) && jHaveStar(c) < 3) return J13.pairW; return 1; };
+{ const a = jPick; jPick = function (lv, root) { if (!J || J.tut) return a(lv, root); const U = jAllUnits().filter(u => u && !u.yk && u.id !== -1), c0 = a(lv, root), t = JCOST[c0], mx = Math.max(1, J13.pairW); /* 비용 칸은 그대로, 같은 비용 안에서만 가중 */
+  for (let i = 0; i < 60; i++) { const c = i ? a(lv, root) : c0; if (!root && JCOST[c] !== t) continue; if (Math.random() * mx < J13.pickW(c, U)) return c; }
+  const L = JCH.filter(c => (root ? jRootOf(c) === root : JCOST[c] === t) && J13.pickW(c, U) > 0 && J13.cardLeft(c) > 0); return L.length ? L[Math.floor(Math.random() * L.length)] : c0; }; }
+{ const a = jRoll; jRoll = function (free, root) { const old = J && J.shop; a(free, root); if (!J || J.tut || !J.shop || J.shop === old) return; const lk = J.lock || [];
+  for (let i = 0; i < J.shop.length; i++) { const c = J.shop[i]; if (c == null || lk[i]) continue; if (J.shop.filter(x => x === c).length <= J13.shopMax) continue; /* 같은 캐릭터 3장째부터 다시 뽑기 */
+    for (let k = 0; k < 30; k++) { const n = jPick(J.lv, root); if (J.shop.filter(x => x === n).length < J13.shopMax) { J.shop[i] = n; needImg(look(n).cut); needImg(look(n).img); break; } } } }; }
 /* ---------- 그믐의 맹세 (기획 8의 3): 스스로 고르는 어려움. 일반 층과 그믐의 탑 모두에 걸린다. 첫 결말 뒤에 열린다 ---------- */
 const OATHS = [ // [id, 이름, 최대 단계, 단계당 점수, 효과]
   ['hp', '단단한 요괴', 3, 1, '적 체력 +20%씩'],
