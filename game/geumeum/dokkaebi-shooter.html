@@ -5924,7 +5924,7 @@ J13.oddRed = 0.115; J13.oddFull = 15; /* 카드 확률로 어려워진 만큼 �
 { const a = jFoeGen; jFoeGen = function () { a(); if (!J || !J.chap || J.tut || !J.foe || !J13.oddsOn) return; const k = 1 - J13.oddRed * Math.min(1, (J.chap - 1) / (J13.oddFull - 1)); for (const f of J.foe) { f.hp = Math.round(f.hp * k); f.atk *= k; } }; }
 J13.hardA = 1.065; J13.hardB = 1.085; J13.hardC = 1.08; J13.hardS = { 5: 1.005, 15: 1.01, 20: 1.03, 26: 0.985, 27: 0.985, 29: 1.015, 30: 1.015 }; /* hardS = Stage 하나만 더 곱함(봇 시험으로 튀는 곳 맞춤) */ /* 사용자 11/30 「통과 비율 10% 더 낮춰」: 요괴 세기 배수 Stage 1~10 = hardA, 11~25 = hardB, 26~30 = hardC (Stage 1은 1에서 시작해 서서히) */
 { const a = jFoeGen; jFoeGen = function () { a(); if (!J || !J.chap || J.tut || !J.foe) return; const c = J.chap, k = (c <= 10 ? 1 + (J13.hardA - 1) * Math.min(1, (c + 1) / 6) : c <= 25 ? J13.hardB : J13.hardC) * ((J13.hardS || {})[c] || 1) * ((J13.hardT || {})[c] || 1); for (const f of J.foe) { f.hp = Math.round(f.hp * k); f.atk *= Math.sqrt(k); } }; }
-J13.hardT = {1: 0.852, 2: 0.955, 3: 0.906, 4: 1.049, 5: 1.151, 6: 1.002, 7: 1.146, 8: 1.099, 9: 1.182, 10: 1.13, 11: 1.4, 12: 1.203, 13: 1.224, 14: 1.176, 15: 1.247, 16: 1.32, 17: 1.433, 18: 1.201, 19: 1.179, 20: 1.216, 21: 1.294, 22: 1.347, 23: 1.393, 24: 1.49, 25: 1.433, 26: 1.366, 27: 1.219, 28: 1.104, 29: 1.042, 30: 1.128}; /* 사용자 11/30 「10 Stage 안쪽은 쉽다」「11~30 10% 더 어렵게」: Stage마다 요괴 세기 배수(봇 400판으로 맞춤) */
+J13.hardT = {1: 0.805, 2: 0.955, 3: 0.874, 4: 1.049, 5: 1.128, 6: 1.023, 7: 1.146, 8: 1.073, 9: 1.182, 10: 1.162, 11: 1.4, 12: 1.157, 13: 1.224, 14: 1.176, 15: 1.247, 16: 1.32, 17: 1.391, 18: 1.201, 19: 1.179, 20: 1.216, 21: 1.294, 22: 1.31, 23: 1.333, 24: 1.49, 25: 1.433, 26: 1.407, 27: 1.219, 28: 1.104, 29: 1.042, 30: 1.128}; /* 사용자 11/30 「10 Stage 안쪽은 쉽다」「11~30 10% 더 어렵게」: Stage마다 요괴 세기 배수(봇 400판으로 맞춤) */
 J13.xbTag = 0;
 J13.xpC = [4, 6, 8]; /* 배치 추가 비용(Lv 1~7 · 8~9 · 10+) */ J13.fzSk2 = 0.6;
 J13.fzK = 0.7; /* 합체 세기 = 재료들 ★4 세기 합 × fzK (봇 시험으로 맞춤) */
@@ -6125,7 +6125,7 @@ jForkPick = jSpendWrap(jForkPick); jFzManual = jSpendWrap(jFzManual); /* 짝 합
 { const a = jPick; jPick = function (lv, root) { for (let i = 0; i < 20; i++) { const c = a(lv, root); if (J13.cardLeft(c) > 0) return c; } return a(lv, root); }; }
 J13.cardLeft = c => { const v = jOwnV()[c] || 0, sp = (J && J.spent && J.spent[c]) || 0, sh = (J && J.shop || []).filter(x => x === c).length; return J13.pool[JCOST[c] || 1] - v - sp - sh; };
 /* ---------- 기획 38 §6: 상점 카드 고르기 (사용자 12/1) ---------- */
-J13.shopMax = 2; J13.pairW = 2; J13.fzW = 0.25; /* 한 상점 같은 캐릭터 최대 2장 · 짝 상대 2배 · 짝 합체에 쓰인 캐릭터 1/4 · ★6 캐릭터는 안 나옴 */
+J13.shopMax = 2; J13.pairW = 1; J13.fzW = 0.25; /* 한 상점 같은 캐릭터 최대 2장 · 짝 상대 가중 없음(사용자 12/1: 2배 뺌) · 짝 합체에 쓰인 캐릭터 1/4 · ★6 캐릭터는 안 나옴 */
 J13.pickW = (c, U) => { if (U.some(u => u.ch === c && !u.fz && u.star >= 6)) return 0; if (U.some(u => u.fz && u.fz.m && u.fz.m.includes(c))) return J13.fzW;
   if (U.some(u => !u.fz && u.star >= 2 && u.ch !== c && jPartners(u.ch).includes(c)) && jHaveStar(c) < 3) return J13.pairW; return 1; };
 { const a = jPick; jPick = function (lv, root) { if (!J || J.tut) return a(lv, root); const U = jAllUnits().filter(u => u && !u.yk && u.id !== -1), c0 = a(lv, root), t = JCOST[c0], mx = Math.max(1, J13.pairW); /* 비용 칸은 그대로, 같은 비용 안에서만 가중 */
