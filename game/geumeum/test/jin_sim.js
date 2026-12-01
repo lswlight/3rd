@@ -14,7 +14,7 @@ const { chromium } = require('playwright');
         const benchFree = J.bench.some(x => !x);
         let i = J.shop.findIndex(c => c != null && own[c] && J.coin >= g.JCOST[c] && (benchFree || J.bench.some(u => u && u.ch === c && u.star === 1) || Object.values(J.board).some(u => u.ch === c && u.star === 1)));
         if (i < 0 && benchFree) { let best = -1, bc = 0; J.shop.forEach((c, k) => { if (c != null && J.coin >= g.JCOST[c] && g.JCOST[c] > bc && (J.coin - g.JCOST[c] >= 2 || loop > 3)) { bc = g.JCOST[c]; best = k; } }); i = best; }
-        if (i >= 0) g.jBuy(i); else if (J.lv < g.jLvMax() && J.coin >= (J.lv >= 10 ? 8 : J.lv >= 8 ? 6 : 4) && Object.keys(J.board).length + J.bench.filter(Boolean).length >= g.jCap()) g.jXp(); else if (J.coin >= 3) g.jRoll(false); else break;
+        if (i >= 0) g.jBuy(i); else if (J.lv < g.jLvMax() && J.coin >= (J.lv >= 10 ? g.J13.xpC[2] : J.lv >= 8 ? g.J13.xpC[1] : g.J13.xpC[0]) && Object.keys(J.board).length + J.bench.filter(Boolean).length >= g.jCap()) g.jXp(); else if (J.coin >= 3) g.jRoll(false); else break;
         if (J.coin === c0) break; }
       // 배치: 힘 센 순으로 cap명, 막는·베는은 앞(c=2), 쏘는은 뒤
       const all = [...Object.values(J.board), ...J.bench.filter(Boolean)].sort((a, b) => pow(b) - pow(a)); const cap = g.jCap(), on = all.slice(0, cap), off = all.slice(cap);
