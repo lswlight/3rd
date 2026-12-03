@@ -6775,10 +6775,10 @@ function drawEnding() { const t = $('endText'), pro = story === PROLOGUE; t.text
 function nextEnding() { if (++endI >= story.length) { if (story === PROLOGUE) return endPrologue(); $('ovEnd').hidden = true; G.pick = 0; G.pp = 0; toTitle(); arcadeOnce('arcEnd'); return; } drawEnding(); }
 let storyAgain = false; // 도움말에서 이야기를 다시 볼 때: 끝나면 하던 곳으로 돌아간다
 function showPrologue() { storyAgain = false; story = PROLOGUE; endI = 0; $('ovCover').hidden = true; $('btnStorySkip').hidden = false; drawEnding(); $('ovEnd').hidden = false; }
-function endPrologue() { // 처음 한 번: 이야기가 끝나면 캐릭터 고르기 없이 한별로 1-1을 바로 시작
+function endPrologue() { // 처음 한 번: 이야기가 끝나면 슈팅 1-1로 넘어가지 않고 바로 로비(사용자 12/3)
   if (storyAgain) { storyAgain = false; $('ovEnd').hidden = true; $('btnStorySkip').hidden = true; story = ENDING; return; }
   SAVE.tut.prologue = 1; saveGame(); $('ovEnd').hidden = true; $('btnStorySkip').hidden = true; story = ENDING;
-  audioInit(); G.pick = 0; G.pp = 0; G.co = -1; sel = 0; newGame(0);
+  G.pick = 0; G.pp = 0; openSelect();
 }
 $('btnStorySkip').addEventListener('click', e => { e.stopPropagation(); endPrologue(); });
 /* 기획 9: 「제작 중」 안내 장표. 1층 대장을 처음 깼을 때·결말을 처음 봤을 때 한 번씩, 그 밖에는 메뉴 「오락실」에서 */
