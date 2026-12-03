@@ -6130,7 +6130,7 @@ J13.pickW = (c, U) => { if (U.some(u => u.ch === c && !u.fz && u.star >= 6)) ret
   if (U.some(u => !u.fz && u.star >= 2 && u.ch !== c && jPartners(u.ch).includes(c)) && jHaveStar(c) < 3) return J13.pairW; return 1; };
 { const a = jPick; jPick = function (lv, root) { if (!J || J.tut) return a(lv, root); const U = jAllUnits().filter(u => u && !u.yk && u.id !== -1), c0 = a(lv, root), t = JCOST[c0], mx = Math.max(1, J13.pairW); /* 비용 칸은 그대로, 같은 비용 안에서만 가중 */
   for (let i = 0; i < 60; i++) { const c = i ? a(lv, root) : c0; if (!root && JCOST[c] !== t) continue; if (Math.random() * mx < J13.pickW(c, U)) return c; }
-  const L = JCH.filter(c => (root ? jRootOf(c) === root : JCOST[c] === t) && J13.pickW(c, U) > 0 && J13.cardLeft(c) > 0); return L.length ? L[Math.floor(Math.random() * L.length)] : c0; }; }
+  const L = JCH.filter(c => (root ? jRootOf(c) === root : JCOST[c] === t) && J13.pickW(c, U) > 0 && J13.cardLeft(c) > 0); if (L.length) return L[Math.floor(Math.random() * L.length)]; if (J13.pickW(c0, U) > 0) return c0; const L2 = JCH.filter(c => (!root || jRootOf(c) === root) && J13.pickW(c, U) > 0 && J13.cardLeft(c) > 0); return L2.length ? L2[Math.floor(Math.random() * L2.length)] : c0; }; } /* 같은 비용에 낼 카드가 없어도 ★6 캐릭터는 내지 않음 */
 { const a = jRoll; jRoll = function (free, root) { const old = J && J.shop; a(free, root); if (!J || J.tut || !J.shop || J.shop === old) return; const lk = J.lock || [];
   for (let i = 0; i < J.shop.length; i++) { const c = J.shop[i]; if (c == null || lk[i]) continue; if (J.shop.filter(x => x === c).length <= J13.shopMax) continue; /* 같은 캐릭터 3장째부터 다시 뽑기 */
     for (let k = 0; k < 30; k++) { const n = jPick(J.lv, root); if (J.shop.filter(x => x === n).length < J13.shopMax) { J.shop[i] = n; needImg(look(n).cut); needImg(look(n).img); break; } } } }; }
@@ -6271,6 +6271,11 @@ window.addEventListener('pointerup', () => { if (!J || !J.eqPress) return; const
   else { const i = B.indexOf(h.id); if (i < 0) return; B.splice(i, 1); if (u.eq) B.push(u.eq); u.eq = h.id; jToast(CH[u.ch].name + ' ← 「' + jEq(h.id).name + '」'); tone(880, 0.08, 'triangle', 0.05); } }); /* 짧게 톡 = 끼우기/빼기(끼고 있으면 바꿔 끼기) */
 { const a = jBookCard; jBookCard = function (i, sel) { const r = a(i, sel); if (JBK2[i] && JBK2[i][1] === 'eq' && r && r[2]) r[2] = r[2].replace('판이 끝나면 사라져요</div>', '판이 끝나면 사라져요 · <b>팔기</b>: 정보 창에서 장비를 길게 누르면 보통 3 · 좋은 6 · 전설 9엽전</div>'); return r; }; }
 window.__jEqSell = (from, id) => jEqSellDo({ from, id, price: jEqSellP(id) }); /* 시험용 */
+/* ★6이 된 캐릭터 카드가 주막에 남아 있으면 다른 카드로 바꿈(사용자 12/3: 영등 ★6 뒤에도 카드가 나옴) — 같은 캐릭터 2장 중 1장을 사서 ★6이 되면 나머지 1장이 남던 문제 */
+function jShopPurge() { if (!J || J.tut || !J.shop) return; const U = jAllUnits().filter(u => u && !u.yk && u.id !== -1); for (let i = 0; i < J.shop.length; i++) { const c = J.shop[i]; if (c == null || J13.pickW(c, U) > 0) continue; let n = null; for (let k = 0; k < 30; k++) { const q = jPick(J.lv); if (J13.pickW(q, U) > 0 && J.shop.filter(x => x === q).length < J13.shopMax) { n = q; break; } } J.shop[i] = n; if (J.lock) J.lock[i] = false; if (n != null) { needImg(look(n).cut); needImg(look(n).img); } } }
+const jPurgeWrap = f => function (...A) { const r = f.apply(this, A); try { jShopPurge(); } catch (_) {} return r; };
+jBuy = jPurgeWrap(jBuy); jRoll = jPurgeWrap(jRoll); jMerge = jPurgeWrap(jMerge); jForkPick = jPurgeWrap(jForkPick); jFzManual = jPurgeWrap(jFzManual);
+window.__jShopPurge = () => jShopPurge(); /* 시험용 */
 /* ---------- 그믐의 맹세 (기획 8의 3): 스스로 고르는 어려움. 일반 층과 그믐의 탑 모두에 걸린다. 첫 결말 뒤에 열린다 ---------- */
 const OATHS = [ // [id, 이름, 최대 단계, 단계당 점수, 효과]
   ['hp', '단단한 요괴', 3, 1, '적 체력 +20%씩'],
