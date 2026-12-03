@@ -6249,6 +6249,27 @@ window.__jEqShop = () => { jEqShopFresh(); return J.eqShop; }; window.__jEqShopB
   if (k === 'root') { for (let i = 0; i < 30; i++) { const q = a(k, g, root, force); if (q && q.k === 'root' && okC(q.ch)) return q; } return a('coin', g); }
   const V = jBagUnits().filter(u => !u.fz && (JCOST[u.ch] || 1) <= JBAG.copy[g] && okC(u.ch)); if (!V.length) return a('coin', g); const cnt = {}; V.filter(u => u.star === 1).forEach(u => cnt[u.ch] = (cnt[u.ch] || 0) + 1); const best = V.slice().sort((p, q) => (cnt[q.ch] || 0) - (cnt[p.ch] || 0) || q.star - p.star)[0]; return { k, t: '복제', d: CH[best.ch].name + ' 1장 복사(별 올리기용)', ch: best.ch }; }; }
 window.__jBagMake = (...A) => jBagMake(...A); window.__jChName = c => CH[c] && CH[c].name; window.__jRoot = () => JROOT; /* 시험용 */
+/* ---------- 장비 팔기(사용자 12/3): 정보 창 장비를 길게 누르면 「○엽전에 팔까요?」 · 값 = 등급별 가게 값의 절반(보통 3 · 좋은 6 · 전설 9) · 낀 장비·장비 칸 모두 ---------- */
+J13.eqSell = [3, 6, 9];
+const jEqSellP = id => J13.eqSell[(jEq(id) || {}).g || 0];
+const jEqAskBox = () => { const r = JEQR(); return { x: r.x, y: r.y - 34, w: r.w, h: 32, yes: { x: r.x + r.w - 110, y: r.y - 30, w: 50, h: 24 }, no: { x: r.x + r.w - 56, y: r.y - 30, w: 50, h: 24 } }; };
+function jEqSellDo(q) { const u = J.sellPop && J.sellPop.u; if (q.from === 'cur') { if (!u || u.eq !== q.id) return; u.eq = null; } else { const B = jEqBag(), i = B.indexOf(q.id); if (i < 0) return; B.splice(i, 1); } J.coin += q.price; jToast('「' + jEq(q.id).name + '」 팔기 · 엽전 +' + q.price); tone(660, 0.1, 'triangle', 0.05); }
+{ const a = jDrawInfo; jDrawInfo = function (q) { a(q); const u = q && q.u; if (!u || u.yk || !J || J.tut || J.phase !== 'prep' || u.id === -1 || u.fz) return; const B = jEqBag(); if (!u.eq && !B.length) return; const r = JEQR(), S = jEqSlots(); ctx.save(); ctx.fillStyle = 'rgb(22,15,8)'; ctx.fillRect(r.x, r.y, r.w, r.h); ctx.restore();
+    if (u.eq) { jEqIcon(u.eq, S.cur, true); const e = jEq(u.eq); ctx.save(); ctx.beginPath(); ctx.rect(S.cur.x + 36, r.y, B.length ? 72 : r.w - 44, r.h); ctx.clip(); text(e.name + ' · 톡 빼기', S.cur.x + 38, S.cur.y + 12, 10, '#ffe9b0'); text(jEqTxt(u.eq), S.cur.x + 38, S.cur.y + 26, 8, '#cdb890'); ctx.restore(); }
+    else { ctx.save(); ctx.strokeStyle = '#8a7a60'; ctx.setLineDash([3, 3]); ctx.strokeRect(S.cur.x, S.cur.y, S.cur.w, S.cur.h); ctx.restore(); text('장비 칸 →', S.cur.x + 38, S.cur.y + 14, 10, '#cdb890'); text('톡 끼우기', S.cur.x + 38, S.cur.y + 27, 9, '#a89a80'); }
+    S.bag.forEach(o => jEqIcon(o.id, o, false)); text('길게 누르면 팔기', r.x + r.w - 4, r.y - 3, 8, '#a89a80', 'right');
+    const A = J.eqAsk; if (A) { const b = jEqAskBox(); ctx.save(); ctx.fillStyle = 'rgba(40,20,10,.97)'; ctx.fillRect(b.x, b.y, b.w, b.h); ctx.strokeStyle = '#ffcf5a'; ctx.lineWidth = 1.5; ctx.strokeRect(b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1); ctx.restore(); text('「' + jEq(A.id).name + '」 ' + A.price + '엽전에 팔까요?', b.x + 8, b.y + 20, 11, '#fff2d8');
+      for (const [k, t, c] of [['yes', '팔기', '#7a3a1a'], ['no', '취소', '#3a3a3a']]) { const o = b[k]; ctx.fillStyle = c; ctx.fillRect(o.x, o.y, o.w, o.h); ctx.strokeStyle = '#c8a060'; ctx.strokeRect(o.x + 0.5, o.y + 0.5, o.w - 1, o.h - 1); text(t, o.x + o.w / 2, o.y + 16, 11, '#fff2d8', 'center'); } } }; }
+{ const a = jDown; jDown = function (ev) { if (G.mode === 'jin' && J && !J.tut && J.phase === 'prep' && J.sellPop && J.sellPop.u && !J.fzPanel) { const u = J.sellPop.u, p = jPos(ev);
+    if (J.eqAsk) { const b = jEqAskBox(), A = J.eqAsk; J.eqAsk = null; if (jIn(p, b.yes)) jEqSellDo(A); return; }
+    if (!u.fz && !u.yk && jIn(p, JEQR())) { const S = jEqSlots(); let hit = null; if (u.eq && jIn(p, S.cur)) hit = { from: 'cur', id: u.eq }; else for (const o of S.bag) if (jIn(p, o)) hit = { from: 'bag', id: o.id };
+      if (hit) { hit.price = jEqSellP(hit.id); J.eqPress = hit; clearTimeout(J.eqPressT); J.eqPressT = setTimeout(() => { if (J && J.eqPress === hit) { J.eqPress = null; J.eqAsk = hit; tone(520, 0.05, 'triangle', 0.03); } }, 450); } return; } }
+  return a(ev); }; }
+window.addEventListener('pointerup', () => { if (!J || !J.eqPress) return; const h = J.eqPress; J.eqPress = null; clearTimeout(J.eqPressT); const u = J.sellPop && J.sellPop.u; if (!u || u.fz) return; const B = jEqBag();
+  if (h.from === 'cur') { if (u.eq !== h.id) return; B.push(u.eq); jToast('「' + jEq(u.eq).name + '」 뺌 · 장비 칸으로'); u.eq = null; tone(440, 0.06, 'triangle', 0.04); }
+  else { const i = B.indexOf(h.id); if (i < 0) return; B.splice(i, 1); if (u.eq) B.push(u.eq); u.eq = h.id; jToast(CH[u.ch].name + ' ← 「' + jEq(h.id).name + '」'); tone(880, 0.08, 'triangle', 0.05); } }); /* 짧게 톡 = 끼우기/빼기(끼고 있으면 바꿔 끼기) */
+{ const a = jBookCard; jBookCard = function (i, sel) { const r = a(i, sel); if (JBK2[i] && JBK2[i][1] === 'eq' && r && r[2]) r[2] = r[2].replace('판이 끝나면 사라져요</div>', '판이 끝나면 사라져요 · <b>팔기</b>: 정보 창에서 장비를 길게 누르면 보통 3 · 좋은 6 · 전설 9엽전</div>'); return r; }; }
+window.__jEqSell = (from, id) => jEqSellDo({ from, id, price: jEqSellP(id) }); /* 시험용 */
 /* ---------- 그믐의 맹세 (기획 8의 3): 스스로 고르는 어려움. 일반 층과 그믐의 탑 모두에 걸린다. 첫 결말 뒤에 열린다 ---------- */
 const OATHS = [ // [id, 이름, 최대 단계, 단계당 점수, 효과]
   ['hp', '단단한 요괴', 3, 1, '적 체력 +20%씩'],
