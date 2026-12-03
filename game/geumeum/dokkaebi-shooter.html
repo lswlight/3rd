@@ -5924,7 +5924,7 @@ J13.oddRed = 0.115; J13.oddFull = 15; /* 카드 확률로 어려워진 만큼 �
 { const a = jFoeGen; jFoeGen = function () { a(); if (!J || !J.chap || J.tut || !J.foe || !J13.oddsOn) return; const k = 1 - J13.oddRed * Math.min(1, (J.chap - 1) / (J13.oddFull - 1)); for (const f of J.foe) { f.hp = Math.round(f.hp * k); f.atk *= k; } }; }
 J13.hardA = 1.065; J13.hardB = 1.085; J13.hardC = 1.08; J13.hardS = { 5: 1.005, 15: 1.01, 20: 1.03, 26: 0.985, 27: 0.985, 29: 1.015, 30: 1.015 }; /* hardS = Stage 하나만 더 곱함(봇 시험으로 튀는 곳 맞춤) */ /* 사용자 11/30 「통과 비율 10% 더 낮춰」: 요괴 세기 배수 Stage 1~10 = hardA, 11~25 = hardB, 26~30 = hardC (Stage 1은 1에서 시작해 서서히) */
 { const a = jFoeGen; jFoeGen = function () { a(); if (!J || !J.chap || J.tut || !J.foe) return; const c = J.chap, k = (c <= 10 ? 1 + (J13.hardA - 1) * Math.min(1, (c + 1) / 6) : c <= 25 ? J13.hardB : J13.hardC) * ((J13.hardS || {})[c] || 1) * ((J13.hardT || {})[c] || 1); for (const f of J.foe) { f.hp = Math.round(f.hp * k); f.atk *= Math.sqrt(k); } }; }
-J13.hardT = {1: 0.746, 2: 0.859, 3: 0.843, 4: 0.962, 5: 1.067, 6: 0.926, 7: 1.03, 8: 1.009, 9: 1.114, 10: 1.089, 11: 1.569, 12: 1.285, 13: 1.336, 14: 1.255, 15: 1.331, 16: 1.427, 17: 1.561, 18: 1.283, 19: 1.252, 20: 1.313, 21: 1.363, 22: 1.399, 23: 1.466, 24: 1.568, 25: 1.538, 26: 1.494, 27: 1.284, 28: 1.214, 29: 1.131, 30: 1.181}; /* 사용자 11/30 「10 Stage 안쪽은 쉽다」「11~30 10% 더 어렵게」: Stage마다 요괴 세기 배수(봇 400판으로 맞춤) */
+J13.hardT = {1: 0.677, 2: 0.76, 3: 0.7, 4: 0.863, 5: 0.912, 6: 0.804, 7: 0.901, 8: 0.891, 9: 0.983, 10: 0.971, 11: 1.392, 12: 1.091, 13: 1.096, 14: 1.118, 15: 1.199, 16: 1.355, 17: 1.445, 18: 1.162, 19: 1.087, 20: 1.177, 21: 1.276, 22: 1.315, 23: 1.34, 24: 1.427, 25: 1.42, 26: 1.494, 27: 1.148, 28: 1.03, 29: 1.041, 30: 1.181}; /* 사용자 11/30 「10 Stage 안쪽은 쉽다」「11~30 10% 더 어렵게」: Stage마다 요괴 세기 배수(봇 400판으로 맞춤) */
 J13.xbTag = 0;
 J13.xpC = [4, 6, 8]; /* 배치 추가 비용(Lv 1~7 · 8~9 · 10+) */ J13.fzSk2 = 0.6;
 J13.fzK = 0.7; /* 합체 세기 = 재료들 ★4 세기 합 × fzK (봇 시험으로 맞춤) */
@@ -6244,6 +6244,11 @@ function jEqShopBuy(i) { jEqShopFresh(); const o = J.eqShop && J.eqShop[i]; if (
   } finally { ctx.restore(); } }; }
 { const a = jDown; jDown = function (ev) { if (jEqShopOn()) { jEqShopFresh(); const p = jPos(ev); for (let i = 0; i < J.eqShop.length; i++) if (J.eqShop[i] && jIn(p, jEqShopBox(i))) { if (J.eqShopSel === i) jEqShopBuy(i); else { J.eqShopSel = i; tone(660, 0.05, 'triangle', 0.03); } return; } if (jIn(p, JEQS)) return; J.eqShopSel = -1; } return a(ev); }; }
 window.__jEqShop = () => { jEqShopFresh(); return J.eqShop; }; window.__jEqShopBuy = i => jEqShopBuy(i); /* 시험·봇용 */
+/* 보따리 「진영 카드」·「복제」가 ★6 된 캐릭터나 다 나온 카드(장수 제한)를 주던 오류 고침(사용자 12/3: 직녀 ★6 뒤 직녀 카드) */
+{ const a = jBagMake; jBagMake = function (k, g, root, force) { const r = a(k, g, root, force); if (!J || J.tut || !r || (k !== 'root' && k !== 'copy') || r.ch == null) return r; const U = jAllUnits().filter(u => u && !u.yk && u.id !== -1), okC = c => J13.pickW(c, U) > 0 && J13.cardLeft(c) > 0; if (okC(r.ch)) return r;
+  if (k === 'root') { for (let i = 0; i < 30; i++) { const q = a(k, g, root, force); if (q && q.k === 'root' && okC(q.ch)) return q; } return a('coin', g); }
+  const V = jBagUnits().filter(u => !u.fz && (JCOST[u.ch] || 1) <= JBAG.copy[g] && okC(u.ch)); if (!V.length) return a('coin', g); const cnt = {}; V.filter(u => u.star === 1).forEach(u => cnt[u.ch] = (cnt[u.ch] || 0) + 1); const best = V.slice().sort((p, q) => (cnt[q.ch] || 0) - (cnt[p.ch] || 0) || q.star - p.star)[0]; return { k, t: '복제', d: CH[best.ch].name + ' 1장 복사(별 올리기용)', ch: best.ch }; }; }
+window.__jBagMake = (...A) => jBagMake(...A); window.__jChName = c => CH[c] && CH[c].name; window.__jRoot = () => JROOT; /* 시험용 */
 /* ---------- 그믐의 맹세 (기획 8의 3): 스스로 고르는 어려움. 일반 층과 그믐의 탑 모두에 걸린다. 첫 결말 뒤에 열린다 ---------- */
 const OATHS = [ // [id, 이름, 최대 단계, 단계당 점수, 효과]
   ['hp', '단단한 요괴', 3, 1, '적 체력 +20%씩'],
