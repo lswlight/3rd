@@ -17,6 +17,7 @@ const { chromium } = require('playwright');
         const nl = g.J13.nextLvCoins ? g.J13.nextLvCoins() : 0; /* 기획 38 봇: 엽전 ≥ 다음 레벨 값 + 2면 레벨, 아니면 돌리기 */
         if (i >= 0) g.jBuy(i); else if (g.J13.nextLvCoins && J.lv < g.jLvMax() && nl > 0 && J.coin >= nl + 2) { while (g.J13.nextLvCoins() > 0 && J.coin >= 4 && J.lv < g.jLvMax()) { const l0 = J.lv; g.jXp(); if (J.lv > l0) break; } } else if (!g.J13.nextLvCoins && J.lv < g.jLvMax() && J.coin >= (J.lv >= 10 ? g.J13.xpC[2] : J.lv >= 8 ? g.J13.xpC[1] : g.J13.xpC[0]) && Object.keys(J.board).length + J.bench.filter(Boolean).length >= g.jCap()) g.jXp(); else if (J.coin >= 3) g.jRoll(false); else break;
         if (J.coin === c0) break; }
+      if (window.__jEqShop) { const S = window.__jEqShop() || []; S.forEach((o, i) => { const nl = g.J13.nextLvCoins && J.lv < g.jLvMax() ? g.J13.nextLvCoins() : 0; if (o && (J.eqBag || []).length < 6 && J.coin > nl + o.price) window.__jEqShopBuy(i); }); } /* 기획 39 §7 봇: 엽전 > 다음 레벨 값 + 장비 값이면 장비 가게에서 삼 */
       if (window.__jBigAuto) window.__jBigAuto(); /* 기획 39 §4 봇: 큰 합체 되면 바로 */
       // 배치: 힘 센 순으로 cap명, 막는·베는은 앞(c=2), 쏘는은 뒤
       const all = [...Object.values(J.board), ...J.bench.filter(Boolean)].sort((a, b) => pow(b) - pow(a)); const cap = g.jCap(), on = all.slice(0, cap), off = all.slice(cap);
