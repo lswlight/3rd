@@ -115,8 +115,8 @@ footer{padding:40px 0 60px;color:var(--sub);font-size:14px;border-top:1px solid 
   <h2><small>HOW TO PLAY</small>도깨비체스 — 진을 짜면 알아서 싸운다</h2>
   <p class="lead">상점에서 캐릭터 카드를 사서 진판에 놓으면 싸움은 자동으로 진행됩니다. 같은 카드를 모으면 별이 오르고, 같은 진영을 모으면 진영 효과가 켜집니다.</p>
   <div class="steps">
-    <div class="step"><b>카드 사기</b><span>Round마다 진 엽전으로 상점의 캐릭터를 삽니다. 비용 1~5엽전.</span></div>
-    <div class="step"><b>진 짜기</b><span>3열 × 5줄 진판에 앞줄(막는)·뒷줄(쏘는)을 놓습니다. 최대 10명.</span></div>
+    <div class="step"><b>카드 사기 · 레벨</b><span>엽전으로 카드(1~5엽전)를 살지, 배치 레벨을 올려 칸과 비싼 카드 확률을 늘릴지 매 Round 고릅니다.</span></div>
+    <div class="step"><b>진 짜기</b><span>3열 × 5줄 진판, 최대 10명. 앞줄은 막는·베는(받는 피해 −10%), 가운데는 공격 +10%, 뒷줄은 쏘는(스킬 +15%)·돕는(회복 +20%)이 유리합니다.</span></div>
     <div class="step"><b>별 올리기</b><span>같은 캐릭터를 모아 ★1 → ★6. ★5부터 각성2 옷이 바뀝니다.</span></div>
     <div class="step"><b>진영·짝 효과</b><span>하늘·저승·용궁·도깨비·산·마을 6진영과 특별 짝 14가지.</span></div>
     <div class="step"><b>자동 싸움</b><span>요괴 진과 맞붙고, 5번째 Round에는 대장이 나타납니다.</span></div>
@@ -166,12 +166,17 @@ footer{padding:40px 0 60px;color:var(--sub);font-size:14px;border-top:1px solid 
 </div></section>
 
 <section id="system"><div class="wrap">
-  <h2><small>NEW</small>지금 만들고 있는 것 — ★4 갈림길</h2>
-  <p class="lead">카드가 ★4가 될 때 길을 고릅니다. 혼자 더 강해질지, 짝과 하나로 합칠지.</p>
+  <h2><small>NEW</small>새로 들어간 것</h2>
+  <p class="lead">★4가 되는 순간 길을 고르고, 판 안에서 장비를 모으고, 진영은 색으로 한눈에.</p>
   <div class="vs">
-    <div class="card"><div class="t"><h3>별 길</h3><p>★4 → ★5 → ★6. 각성2 옷과 가장 센 한 명.</p></div><div style="display:flex;justify-content:center;gap:6px;padding:0 12px 16px"><img src="img/p38.webp" alt="" style="height:170px"><img src="img/aw38p.webp" alt="" style="height:170px"></div></div>
+    <div class="card"><div class="t"><h3>별 길</h3><p>★4 → ★5 → ★6. 각성2 옷과 가장 센 한 명. ★6이 되면 그 카드는 더 나오지 않습니다.</p></div><div style="display:flex;justify-content:center;gap:6px;padding:0 12px 16px"><img src="img/p38.webp" alt="" style="height:170px"><img src="img/aw38p.webp" alt="" style="height:170px"></div></div>
     <div class="or">또는</div>
-    <div class="card"><div class="t"><h3>짝 합체</h3><p>특별 짝 둘을 합체 캐릭터 1명으로. 칸이 비고 두 스킬을 함께 씁니다.</p></div><div style="display:flex;justify-content:center;gap:6px;padding:0 12px 16px"><img src="img/c30.webp" alt="연화" style="height:150px;border-radius:10px"><span style="align-self:center;color:var(--gold);font-size:28px">+</span><img src="img/c14.webp" alt="바리공주" style="height:150px;border-radius:10px"></div><p class="cap" style="text-align:center;padding-bottom:14px">예: 연화 + 바리공주 = 「굿판」</p></div>
+    <div class="card"><div class="t"><h3>짝 합체 · 큰 합체</h3><p>특별 짝을 합체 캐릭터 1명으로. 두 진영으로 세고, 스킬 게이지 한 번에 짝의 스킬이 이어서 나갑니다. 중심 캐릭터 ★5 + 짝 ★2면 더 센 「큰 합체」. 합체는 Stage 1~10 2명 · 11~20 3명 · 21~30 4명까지.</p></div><div style="display:flex;justify-content:center;gap:6px;padding:0 12px 16px"><img src="img/c30.webp" alt="연화" style="height:150px;border-radius:10px"><span style="align-self:center;color:var(--gold);font-size:28px">+</span><img src="img/c14.webp" alt="바리공주" style="height:150px;border-radius:10px"></div><p class="cap" style="text-align:center;padding-bottom:14px">예: 연화 + 바리공주 = 「굿판」</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card"><div class="t"><h3>진법 장비</h3><p>요괴 보따리·대장 금 보따리, 대장 앞 Round에 열리는 장비 가게에서 얻는 판 안 장비. 무기·옷·부적·장신구 4종 × 3등급, 캐릭터마다 2칸. 길게 눌러 팔 수 있습니다.</p></div><div style="display:flex;justify-content:center;gap:10px;padding:0 12px 16px"><img src="img/eq_w5.webp" alt="월광 칠성검" style="height:64px"><img src="img/eq_o4.webp" alt="용궁 비늘 갑옷" style="height:64px"><img src="img/eq_t6.webp" alt="그믐 부적" style="height:64px"><img src="img/eq_a5.webp" alt="달빛 노리개" style="height:64px"></div></div>
+    <div class="card"><div class="t"><h3>진영이 한눈에</h3><p>캐릭터 발밑에 진영 색 원판. 왼쪽 진영 막대에서 2·4·5명 효과가 켜지는지 보고, 길게 누르면 그 진영 캐릭터와 상점 카드만 밝아집니다.</p></div></div>
+    <div class="card"><div class="t"><h3>요괴 보따리 · 손님</h3><p>머리 위 ▼ 봉인 요괴를 쓰러뜨리면 보따리 카드 3장 중 1장. Round 2·6과 대장 금 보따리에는 판 내내 돕는 「손님」 카드가 섞여 나옵니다.</p></div></div>
   </div>
 </div></section>
 
@@ -190,7 +195,8 @@ footer{padding:40px 0 60px;color:var(--sub);font-size:14px;border-top:1px solid 
     <div><b>메인 게임 전환</b> — 오토배틀 「달밤 진법」을 거쳐 「도깨비체스」로. 6진영, 별 ★6, 이어가기/새로 시작.</div>
     <div><b>확장</b> — 캐릭터 30 → 39명, STAGE 15 → 30, 5층마다 지난 대장 등장.</div>
     <div><b>다듬기</b> — 도깨비 장터 상점, 프리텐다드 글자체, 난이도 봇 시험(Stage별 목표 깨는 비율).</div>
-    <div><b>지금</b> — ★4 갈림길(별 길 / 짝 합체), 뒤 STAGE 카드 확률 조정. 안드로이드 시험판 제작 중.</div>
+    <div><b>★4 갈림길</b> — 별 길 / 짝 합체, 큰 합체(★5+★2), 합체 수 제한.</div>
+    <div><b>지금</b> — 진법 장비·장비 가게, 줄 특성, 레벨과 카드 돌리기 사이 고민, 엽전 흐름과 난이도 다듬기. 안드로이드 시험판 제작 중.</div>
   </div>
 </div></section>
 
