@@ -5002,7 +5002,7 @@ function jPos(ev) { const r = cv.getBoundingClientRect(); return { x: (ev.client
 function jDown(ev) { if (G.mode !== 'jin' || !J) return; const p = jPos(ev); if (J.cut && J.cut.t > 0.3) { J.cut.t = Math.max(J.cut.t, 1.2); return; }
   if (jIn(p, JUI.spd)) { const S = JS(); S.spd = (S.spd || 1) >= 3 ? 1 : (S.spd || 1) + 1; saveGame(); return; }
   if (jIn(p, JUI.exit)) { if (J.phase !== 'fight') { if (!J.tut && J.phase === 'prep') { JS().run = jSave(); saveGame(); } jClose(); } return; }
-  if (J.phase === 'over') { jClose(true); return; }
+  if (J.phase === 'over') { if (jCanCont()) return; jClose(true); return; } /* Stage를 깬 화면: 이어가기·새로 시작 버튼만 받음(다른 곳을 누르면 진이 사라지던 것 고침, 사용자 12/4) · 나가기는 위에서 처리 */
   if (J.phase === 'result') { if (J.rt < 0.6) return; if (J.sealPick && J.sealPick.length) { const i = J.sealPick.findIndex((o, i) => jIn(p, { x: W / 2 - 120 + i * 84, y: 214, w: 76, h: 56 })); if (i >= 0) { J.yk = J.sealPick[i]; jToast('봉인! 다음 Round 함께 싸웁니다'); tone(196, 0.3, 'square', 0.07); tone(1047, 0.25, 'sine', 0.07, 0, 0.3); } J.sealPick = null; if (i >= 0) return; } jNext(); return; }
   if (J.guestPick) { J.guestPick.forEach((k, i) => { if (jIn(p, { x: 80 + i * 164, y: 120, w: 150, h: 96 })) { J.guests = J.guests || []; let gone = ''; if (J.guests.length >= 3) gone = JGUEST[J.guests.shift()][0] + ' 손님이 떠나고 · '; J.guests.push(k); jToast(gone + '손님 ' + JGUEST[k][0] + ': ' + JGUEST[k][1]); if (k === 'mill' && J.shop.length < 6) J.shop.push(jPick(J.lv)); if (k === 'jumo') J.ask = 2; J.guestPick = null; tone(784, 0.3, 'sine', 0.07); } }); return; }
   if (J.phase !== 'prep') return;
