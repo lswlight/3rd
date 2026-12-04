@@ -347,7 +347,7 @@ transition:box-shadow .35s var(--ease),border-color .35s}
 .way ul{list-style:none;margin:16px 0 28px;display:flex;flex-direction:column;gap:8px}
 .way li{font-size:15px;color:var(--sub);padding-left:16px;position:relative}
 .way li::before{content:"";position:absolute;left:0;top:11px;width:6px;height:1.5px;background:var(--sub)}
-.info{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);margin-top:20px}
+.info{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);margin-top:20px}
 .info div{padding:24px 26px}.info div+div{border-left:1px solid var(--line)}
 .info small{display:block;font-size:13px;color:var(--sub);margin-bottom:6px}
 .info b{font-size:16.5px;font-weight:600}
@@ -362,7 +362,8 @@ transition:box-shadow .35s var(--ease),border-color .35s}
 .ft li a{font-size:14.5px;color:#9CA3AF;transition:color .2s}
 .ft li a:hover{color:#fff}
 .ft .bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;font-size:13px;color:#6B7280}
-.ft .bottom span+span::before{content:"·";margin:0 8px}
+.ft .bottom span{white-space:nowrap;display:inline-block}.ft .bottom span+span::before{content:"·";margin:0 8px}
+@media (max-width:1024px) and (min-width:761px){.info{grid-template-columns:repeat(2,1fr)}.info div:nth-child(3){border-left:0}.info div:nth-child(n+3){border-top:1px solid var(--line)}}
 /* 등장 효과 */
 .js .rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .rv.in{opacity:1;transform:none}
@@ -454,7 +455,7 @@ ${gLogo()}
 <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/contact">Contact</a></li><li><a href="mailto:${G_CONTACT}">${G_CONTACT}</a></li></ul></div>
 <div><h4>Legal</h4><ul><li><a href="/terms">이용약관</a></li><li><a href="/privacy">개인정보처리방침</a></li><li><a href="${G_GAME}/#refund"${gExt(G_GAME)}>그믐 환불 안내</a></li></ul></div>
 </div>
-<div class="bottom"><div><span>상호 GRAFT</span><span>대표 SANGWOO LEE</span><span>${G_CONTACT}</span></div><div>© ${G_YEAR} GRAFT. All rights reserved.</div></div>
+<div class="bottom"><div><span>상호 GRAFT</span><span>대표 SANGWOO LEE</span><span>CFO KWON SU HYUN</span><span>${G_CONTACT}</span></div><div>© ${G_YEAR} GRAFT. All rights reserved.</div></div>
 </div></footer>
 <script>
 (function(){
@@ -649,7 +650,7 @@ ${gPhilSection('GRAFT가 제품을 만드는 세 가지 기준')}
 <div class="way rv d2"><span class="eyebrow">Games</span><h2>게임</h2><p>한국 설화 속 영웅과 요괴를 새롭게 그린 모바일 게임을 만듭니다.</p>
 <ul><li><a href="/products/geumeum">그믐: 달을 훔친 자</a> — 개발 중</li></ul></div>
 </div>
-<div class="info rv"><div><small>상호</small><b>GRAFT</b></div><div><small>대표</small><b>SANGWOO LEE</b></div><div><small>이메일</small><b><a href="mailto:${G_CONTACT}">${G_CONTACT}</a></b></div></div>
+<div class="info rv"><div><small>상호</small><b>GRAFT</b></div><div><small>대표</small><b>SANGWOO LEE</b></div><div><small>CFO</small><b>KWON SU HYUN</b></div><div><small>이메일</small><b><a href="mailto:${G_CONTACT}">${G_CONTACT}</a></b></div></div>
 </div></section>
 ${gCtaSection()}`;
   return gLayout({ path: '/about', title: 'About — GRAFT', desc: 'GRAFT(그래프트)는 「접붙이다」라는 뜻입니다. 휴대폰 속 정보에 꼭 필요한 기능을 붙여 생활을 편하게 만드는 앱과, 한국 설화를 담은 게임을 만듭니다.', body });
@@ -671,7 +672,7 @@ ${gMailBtns('[GRAFT] 제휴·협업 문의', 'btn-primary')}</div>
 <ul><li>제품 이름(자동가계부 · 앨범 박스 · 그믐)</li><li>휴대폰 기종과 겪은 문제</li></ul>
 ${gMailBtns('[GRAFT] 서비스 문의', 'btn-dark')}</div>
 </div>
-<div class="info rv"><div><small>이메일</small><b><a href="mailto:${G_CONTACT}">${G_CONTACT}</a></b> <button class="copy" type="button" data-copy="${G_CONTACT}">복사</button></div><div><small>상호</small><b>GRAFT</b></div><div><small>대표</small><b>SANGWOO LEE</b></div></div>
+<div class="info rv"><div><small>이메일</small><b><a href="mailto:${G_CONTACT}">${G_CONTACT}</a></b> <button class="copy" type="button" data-copy="${G_CONTACT}">복사</button></div><div><small>상호</small><b>GRAFT</b></div><div><small>대표</small><b>SANGWOO LEE</b></div><div><small>CFO</small><b>KWON SU HYUN</b></div></div>
 <p class="muted rv" style="font-size:14px;margin-top:20px">그믐 유료 아이템 환불은 <a href="${G_GAME}/#refund"${gExt(G_GAME)} style="text-decoration:underline;text-underline-offset:3px">환불 안내</a>, 자동가계부 사용법은 <a href="/app" style="text-decoration:underline;text-underline-offset:3px">설치 안내</a>에서 먼저 확인할 수 있습니다.</p>
 </div></section>`;
   return gLayout({ path: '/contact', title: 'Contact — GRAFT', desc: 'GRAFT 제휴·협업 문의와 서비스 문의는 이메일(graft.korea@gmail.com)로 받습니다.', body });
