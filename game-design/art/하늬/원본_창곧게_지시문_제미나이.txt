@@ -1,0 +1,15 @@
+Edit the FIRST reference image.
+
+The long spear held by the woman is now perfectly straight, forming a single, rigid line from the metal spearhead down to the bottom end of the shaft, completely eliminating the previous downward curve. The woman's two hands grip this perfectly straight shaft firmly and naturally, with the lower hand’s elbow remaining bent exactly as before to maintain the same pose. The upper hand stays positioned similarly on the shaft. Preserve the woman's face, silver hair, five-colored ribbons, crown, blue outfit, waist decorations, chest size, leg stance, elevated arm, the overall composition, the sea and blossom background, lighting, and art style. Do not change the pose of the body, the placement of the arms relative to the torso, the facial expression, or any background elements. The spear must be straight and rigid, not bent or curved.
+
+Fix the character's arm proportions. Both arms are currently unnaturally elongated. Shorten the arms to anatomically accurate human proportions, with realistic upper arm and forearm lengths. Ensure natural shoulder, elbow, and wrist placement.
+
+The FIRST reference image is the picture to edit; the SECOND and THIRD reference images are the style references ('moonlight gekiga style': bold thick dark outlines, strong high-contrast dramatic lighting, glossy painted rendering). Keep the two style reference images as the fixed standard for BODY PROPORTIONS, as in the first image.
+
+Exposure fixed exactly as in the first image: a top that covers about 60-65% of the bust, bare midriff (stomach uncovered), the hips lightly covered. Bust: the same full bust size and shape as before; do not make the bust smaller or flatter.
+
+NATURAL BALANCED BODY: natural, elegant and well-balanced adult body, long legs, small head; arms and legs in harmony; normal hand size.
+
+The spear is longer than her whole body height, about 1.3x, straight with no bend.
+
+No text, no watermark.
