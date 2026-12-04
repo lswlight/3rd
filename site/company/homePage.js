@@ -15,9 +15,10 @@ h2{font-size:23px;margin:44px 0 14px}
 .ics img{width:72px;height:72px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.10)}
 .ics img:nth-child(2){transform:translateY(-14px)}
 .what{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
-.what div{background:#fff;border-radius:20px;padding:22px 24px;font-size:16px;line-height:1.7;color:#3A352F}
+.what>div{background:#fff;border-radius:20px;padding:22px 24px;font-size:16px;line-height:1.7;color:#3A352F}
 .what b{display:block;font-size:19px;color:#2D2A26;margin:10px 0 6px}
-.what span,.vals span{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:#F3EEE5;font-size:26px}
+.what .ic{display:flex;gap:8px}.what .ic img{width:52px;height:52px;border-radius:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.vals i{display:block;font-style:normal;font-weight:800;font-size:14px;color:#2F9E6E;letter-spacing:.5px}
 .what small{display:table;margin-top:14px;background:#DFF3E8;color:#2F7F5A;font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:99px}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:12px}
 .ap{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
@@ -34,7 +35,7 @@ h2{font-size:23px;margin:44px 0 14px}
 .ap .btn{margin-top:14px}
 .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
 .vals div{background:#fff;border-radius:18px;padding:20px 22px;font-size:15.5px;line-height:1.65;color:#4A443C}
-.vals b{display:block;font-size:17.5px;color:#2D2A26;margin:10px 0 4px}
+.vals b{display:block;font-size:17.5px;color:#2D2A26;margin:6px 0 4px}
 .lead{margin-top:-4px}
 @media (min-width:900px){h1{font-size:40px}.hero{grid-template-columns:1.6fr 1fr;padding:40px 44px}.ics img{width:96px;height:96px;border-radius:26px}}
 </style>`;
@@ -59,15 +60,15 @@ ${o.btn ? `<a class="btn" href="${o.href}">${o.btn}</a>` : `<span class="btn btn
 
 <h2>하는 일</h2>
 <div class="what">
-<div><span>📱</span><b>생활 앱</b>카드 결제 알림, 갤러리 사진처럼<br>휴대폰에 쌓이는 정보를 알아서 정리합니다.<small>자동가계부 · 앨범 박스</small></div>
-<div><span>🌙</span><b>게임</b>한국 설화 속 영웅과 요괴를<br>새롭게 그린 모바일 게임을 만듭니다.<small>그믐: 달을 훔친 자</small></div>
+<div><div class="ic"><img src="${HOME_ICON.money}" alt=""><img src="${HOME_ICON.album}" alt=""></div><b>생활 앱</b>카드 결제 알림, 갤러리 사진처럼<br>휴대폰에 쌓이는 정보를 알아서 정리합니다.<small>자동가계부 · 앨범 박스</small></div>
+<div><div class="ic"><img src="${HOME_ICON.game}" alt=""></div><b>게임</b>한국 설화 속 영웅과 요괴를<br>새롭게 그린 모바일 게임을 만듭니다.<small>그믐: 달을 훔친 자</small></div>
 </div>
 
 <h2>일하는 방식</h2>
 <div class="vals">
-<div><span>🔒</span><b>내 정보는 내 휴대폰에</b>회원가입·광고 없이, 꼭 필요한 것만 저장</div>
-<div><span>⚡</span><b>설치하면 바로</b>복잡한 설정 없이 알아서 정리</div>
-<div><span>🌱</span><b>작고 꾸준하게</b>쓰는 사람의 의견으로 계속 다듬음</div>
+<div><i>01</i><b>내 정보는 내 휴대폰에</b>회원가입·광고 없이, 꼭 필요한 것만 저장</div>
+<div><i>02</i><b>설치하면 바로</b>복잡한 설정 없이 알아서 정리</div>
+<div><i>03</i><b>작고 꾸준하게</b>쓰는 사람의 의견으로 계속 다듬음</div>
 </div>
 
 <h2 id="apps">만든 앱과 게임</h2>
