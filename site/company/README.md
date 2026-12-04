@@ -50,3 +50,4 @@ graftkorea.com 은 Cloudflare Worker `moneybook-sync` 가 맡는다(가계부 �
 - 12/4 시험: 1st 저장소 sync-server/worker.js 에 합쳐 돌려 봄 → 새 주소 200, /app·/privacy·/terms·/health 그대로, 없는 주소 404 그대로.
 - 12/4 첫 반영 사고: 한 줄만 들어가고 graftSite 덩어리가 빠져 사이트 전체 500(/app·/api 포함). 한 줄 지워 복구.
   → 넣는 한 줄을 안전한 형태로 바꿈(함수가 없거나 오류가 나도 기존 화면으로 넘어감).
+- 12/4 반영 확인(재시도 성공): 새 페이지 7개 + /sitemap.xml 200, /app·/privacy·/terms·/health 200, /api OPTIONS 200, 없는 주소 404 그대로. game.graftkorea.com 200. PC·휴대폰 화면 정상, 깨진 그림 0, 가로 넘침 없음.
