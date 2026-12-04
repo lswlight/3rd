@@ -1,0 +1,1 @@
+<p class="foot"><a href="/">GRAFT</a> · 문의 <a href="mailto:${CONTACT}">${CONTACT}</a><br><a href="/app">자동가계부</a> · <a href="https://game.graftkorea.com">그믐</a> · <a href="/privacy">개인정보처리방침</a> · <a href="/terms">이용약관</a></p>
