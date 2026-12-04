@@ -5,7 +5,7 @@
 받은 지시문은 그대로 쓰지 않고, 그림 규칙 문장(기준 두 장·노출·가슴·자연스러운 몸)을 붙여 `지시문.py 점검`을 통과시킨 뒤 쓴다.
 
 쓰는 법:
-  python3 제미나이_지시문.py 그림.png "고칠 것(한국어)" ["지킬 것(한국어)"] [--model gemini-flash-latest]  (pro는 무료 등급에서 429)
+  python3 제미나이_지시문.py 그림.png "고칠 것(한국어)" ["지킬 것(한국어)"] [--model gemini-3.1-flash-lite]  (pro는 429, flash-latest는 자주 503)
 
 API 키: GEMINI_API_KEY 환경 변수, 클라우드 환경에서는 프록시가 x-goog-api-key 를 넣어 줌.
 """
@@ -32,7 +32,7 @@ Rules for the prompt:
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    model = "gemini-flash-latest"
+    model = "gemini-3.1-flash-lite"
     if "--model" in sys.argv:
         model = sys.argv[sys.argv.index("--model") + 1]
         args = [a for a in args if a != model]
