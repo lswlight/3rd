@@ -8,3 +8,7 @@ graftkorea.com 은 Cloudflare Worker `moneybook-sync` 가 맡는다(가계부 �
 ## 12/4 Worker 이름 변경
 - `moneybook-sync` → **`graftkorea`** (사용자가 Cloudflare 대시보드에서 변경). graftkorea.com 연결·데이터베이스는 그대로.
 - 1st 저장소 `sync-server/wrangler.toml` 의 `name = "moneybook-sync"` 를 `graftkorea` 로 바꿔야 함(가계부 방에 알릴 것). 안 바꾸고 wrangler 로 배포하면 Worker 가 하나 더 생김.
+
+## 12/4 반영 확인
+- 사용자가 graftkorea Worker 의 homePage 를 바꿔 Deploy. graftkorea.com 첫 화면에 회사 소개·자동가계부·앨범 박스·그믐 카드 확인, /app·/privacy·/terms 모두 200.
+- 남은 것: 아래 꼬리말이 「GRAFT · 자동가계부 · 문의」로 가계부 전용(shell 함수) → 회사 공통으로 바꾸면 좋음. PC 화면이 좁은 한 줄(640px).
