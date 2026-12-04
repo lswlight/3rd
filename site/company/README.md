@@ -18,3 +18,7 @@ graftkorea.com 은 Cloudflare Worker `moneybook-sync` 가 맡는다(가계부 �
 - `footer.txt`: shell 함수 안 `<p class="foot">…</p>` 한 줄을 이 줄로 바꿈(회사 공통 꼬리말: 문의 · 자동가계부 · 그믐 · 개인정보처리방침 · 이용약관).
 - 아이콘 출처: 자동가계부 1st/expense-app/docs/store/icon-512.png, 앨범 박스 1st/photo-location-app/tools/icon_source.png, 그믐 game/geumeum/release/android_patch/res/mipmap-xxxhdpi/ic_launcher.png.
 - 12/4 반영 확인: 리뉴얼 첫 화면(PC 3칸·아이콘) 정상, 그림 깨짐·오류 없음, /app·/privacy·/terms 200. 꼬리말도 바뀜(회사 공통: 문의 · 자동가계부 · 그믐 · 개인정보처리방침 · 이용약관), 네 페이지 모두 확인.
+
+## 12/4 개편: 회사 소개 먼저 → 앱
+- 첫 화면 순서를 「회사 소개(이름 뜻·하는 일·일하는 방식) → 만든 앱과 게임 → 회사 정보」로 바꿈. 맨 위는 회사 소개 큰 상자(PC: 왼쪽 글 + 오른쪽 앱 아이콘 3개).
+- 바꾼 곳은 `homePage.js` 의 `function homePage()` 만. `HOME_ICON` 줄·꼬리말·다른 함수는 그대로.
