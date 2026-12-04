@@ -6,17 +6,19 @@ function homePage() {
 .w{max-width:1080px}
 .hero{background:#fff;border-radius:28px;padding:28px 22px;margin-top:4px;display:grid;gap:22px;align-items:center}
 .hero h1{margin:12px 0 12px}
-.hero p{font-size:16px}
+.hero p{font-size:17.5px;color:#3A352F;line-height:1.75;max-width:31em;margin-top:6px}
+.hero p.k{font-size:15.5px;color:#6F665A}
+h2{font-size:23px;margin:44px 0 14px}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .cta .btn{display:inline-block;margin:0;padding:12px 22px;font-size:15.5px}
 .ics{display:flex;gap:14px;justify-content:center}
 .ics img{width:72px;height:72px;border-radius:20px;box-shadow:0 4px 14px rgba(0,0,0,.10)}
 .ics img:nth-child(2){transform:translateY(-14px)}
 .what{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:12px}
-.what div{background:#fff;border-radius:20px;padding:18px}
-.what b{display:block;font-size:16.5px;margin:6px 0 4px}
-.what span{font-size:28px}
-.what small{display:block;margin-top:8px;color:#9C9283;font-size:13px}
+.what div{background:#fff;border-radius:20px;padding:22px 24px;font-size:16px;line-height:1.7;color:#3A352F}
+.what b{display:block;font-size:19px;color:#2D2A26;margin:10px 0 6px}
+.what span,.vals span{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:14px;background:#F3EEE5;font-size:26px}
+.what small{display:table;margin-top:14px;background:#DFF3E8;color:#2F7F5A;font-weight:700;font-size:13.5px;padding:3px 10px;border-radius:99px}
 .apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;margin-top:12px}
 .ap{background:#fff;border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
 .ap .pic{height:200px;display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -31,9 +33,8 @@ function homePage() {
 .ap ul{margin:10px 0 0;flex:1}
 .ap .btn{margin-top:14px}
 .vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
-.vals div{background:#fff;border-radius:18px;padding:16px}
-.vals b{display:block;font-size:15.5px;margin:4px 0 4px}
-.vals span{font-size:26px}
+.vals div{background:#fff;border-radius:18px;padding:20px 22px;font-size:15.5px;line-height:1.65;color:#4A443C}
+.vals b{display:block;font-size:17.5px;color:#2D2A26;margin:10px 0 4px}
 .lead{margin-top:-4px}
 @media (min-width:900px){h1{font-size:40px}.hero{grid-template-columns:1.6fr 1fr;padding:40px 44px}.ics img{width:96px;height:96px;border-radius:26px}}
 </style>`;
@@ -49,7 +50,8 @@ ${o.btn ? `<a class="btn" href="${o.href}">${o.btn}</a>` : `<span class="btn btn
     css + `<div class="hero"><div>
 <span class="tag">GRAFT · 그래프트</span>
 <h1>생활에 작은 기능을<br>접붙이는 회사</h1>
-<p>GRAFT 는 「접붙이다」라는 뜻입니다. 이미 쓰고 있는 휴대폰의 알림·사진 같은 정보에 꼭 필요한 기능만 붙여, 매일 반복되는 번거로운 일을 덜어 줍니다. 그리고 한국 설화를 담은 게임도 만듭니다.</p>
+<p>휴대폰에 이미 쌓이는 알림·사진에<br>꼭 필요한 기능만 붙여, 매일 반복되는<br>번거로운 일을 덜어 줍니다.</p>
+<p class="k">GRAFT(그래프트)는 「접붙이다」라는 뜻입니다. 한국 설화를 담은 게임도 만듭니다.</p>
 <div class="cta"><a class="btn" href="#apps">만든 앱 보기</a><a class="btn btn2" href="mailto:${CONTACT}">문의하기</a></div>
 </div>
 <div class="ics"><img src="${HOME_ICON.money}" alt="자동가계부"><img src="${HOME_ICON.game}" alt="그믐"><img src="${HOME_ICON.album}" alt="앨범 박스"></div>
@@ -57,8 +59,8 @@ ${o.btn ? `<a class="btn" href="${o.href}">${o.btn}</a>` : `<span class="btn btn
 
 <h2>하는 일</h2>
 <div class="what">
-<div><span>📱</span><b>생활 앱</b>카드 결제 알림, 갤러리 사진처럼 휴대폰에 이미 쌓이는 정보를 알아서 정리해 주는 앱을 만듭니다.<small>자동가계부 · 앨범 박스</small></div>
-<div><span>🌙</span><b>게임</b>한국 설화 속 영웅과 요괴를 새롭게 그린 모바일 게임을 만듭니다.<small>그믐: 달을 훔친 자</small></div>
+<div><span>📱</span><b>생활 앱</b>카드 결제 알림, 갤러리 사진처럼<br>휴대폰에 쌓이는 정보를 알아서 정리합니다.<small>자동가계부 · 앨범 박스</small></div>
+<div><span>🌙</span><b>게임</b>한국 설화 속 영웅과 요괴를<br>새롭게 그린 모바일 게임을 만듭니다.<small>그믐: 달을 훔친 자</small></div>
 </div>
 
 <h2>일하는 방식</h2>
