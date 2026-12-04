@@ -1066,6 +1066,8 @@ const CH = [
     kit: { shot: 'line', shape: 'arrow', c: '#ffe0a0', dmg: 1.2, rate: 0.1, sp: 760, charge: 'pierce', bomb: 'sweep', sf: 700 }, col: '#ffe0a0', info: { role: '범 사냥꾼 · 산', st: [75, 60, 70], desc: '백두 눈 숲의 범 사냥꾼.' } },
   { name: '홍비', jin: 1, hide: 1, robe: '#b8202a', speed: 230, img: 'p39', h: 70, cut: 'cut39x', glow: 'red', spark: '#ffb0a0', tint: 'rgba(255,170,160,', bomb: '포박', line: '포도청이다! 꼼짝 마라!',
     kit: { shot: 'line', shape: 'blade', c: '#ffb0a0', dmg: 1.1, rate: 0.1, sp: 700, charge: 'pierce', bomb: 'sweep', sf: 700 }, col: '#ffb0a0', info: { role: '포도청 다모 · 마을', st: [70, 80, 65], desc: '육모 방망이와 포승줄을 쓰는 포도청 다모.' } },
+  { name: '하늬', jin: 1, hide: 1, robe: '#2a3a8a', speed: 225, img: 'p40', h: 72, cut: 'cut40x', glow: 'blue', spark: '#fff08a', tint: 'rgba(150,170,255,', bomb: '하늬 방벽', line: '꽃샘은 네가, 비바람은 내가.',
+    kit: { shot: 'line', shape: 'blade', c: '#a8b8ff', dmg: 1.2, rate: 0.1, sp: 760, charge: 'pierce', bomb: 'sweep', sf: 700 }, col: '#a8b8ff', info: { role: '하늬바람 여신 · 하늘', st: [80, 60, 65], desc: '바다 건너 부는 서풍 하늬바람. 영등의 언니로, 은창과 오방색 깃발로 바다 폭풍을 부른다.' } },
 ];
 const priceOf = ch => 10000 + 3000 * (CH[ch].from || 0), won = n => (n / 10000).toLocaleString() + '만'; // 대장 동료 값(골드): 1층 1만, 층마다 3천씩 비싸진다
 const VEC = [ // 그림을 못 불러왔을 때 쓰는 색
@@ -6312,6 +6314,26 @@ function jEqApply(u, id) { const e = jEq(id); if (!e) return; const g = e.g, x =
 { const a = jUnitSpr; jUnitSpr = function (u, x, y, sc, al) { a(u, x, y, sc, al); if (!u || u.yk || !(u.eq2 || (u.fz && u.eq))) return; const bench = y >= JB.uiY, s = bench ? 12 : 15 * sc; const L = u.fz ? [u.eq, u.eq2].filter(Boolean) : [u.eq2]; L.forEach((id, k) => { const kk = u.fz ? k : 1, im = IMG['eq/' + id]; needImg('eq/' + id); const ix = (bench ? x + 4 : x + 14 * sc) + (bench ? 0 : 0), iy = (bench ? y - 14 : y - 12 * sc) + kk * (s + 2); ctx.save(); ctx.globalAlpha = al == null ? 1 : al; ctx.fillStyle = 'rgba(20,12,4,.8)'; ctx.beginPath(); ctx.arc(ix + s / 2, iy + s / 2, s * 0.62, 0, TAU); ctx.fill(); ctx.strokeStyle = ['#c8c8c8', '#6fb4ff', '#ffcf5a'][(jEq(id) || {}).g || 0]; ctx.lineWidth = 1.2; ctx.stroke(); if (ok(im)) ctx.drawImage(im, ix, iy, s, s); ctx.restore(); }); }; }
 { const a = jBookCard; jBookCard = function (i, sel) { const r = a(i, sel); if (JBK2[i] && JBK2[i][1] === 'eq' && r && r[2]) r[2] = r[2].replace('1명당 1개 · 짝 합체 캐릭터는 못 낌', '1명당 2개 · 짝 합체 캐릭터도 낌'); return r; }; }
 { const a = jEnd; jEnd = function (win) { a(win); if (J && !J.tut && J.inc > 0) J.inc = Math.max(1, Math.round(J.inc / 2)); }; } /* Round 끝 진 엽전 전체 반으로(사용자 12/4: 이긴 Round 6 → 3) */
+/* ---------- 기획 40: 하늬(영등 언니, 내부 번호 39 · 그림 파일 40) · 하늘 · 막는 · 2엽전 · 번개 ---------- */
+AWK.img[39] = 'aw40'; AWK2.spr[39] = 'aw40p'; /* 이름을 그대로 적어야 출시 패키지에 들어감 */
+{ const mz = (fx, fy, w, h) => { const H = 90, Wd = H * w / h; return [Math.round((fx - 0.5) * Wd), Math.round((fy - 0.5) * H)]; }; MUZ[39] = mz(.99, .02, 279, 280); MUZW[39] = mz(.26, .02, 172, 280); } /* 창끝(비스듬히) · 창끝(세로) */
+Object.assign(FACE2, { cut40x: [.54, .113, .09], aw40: [.387, .113, .1] }); JFACE[39] = [.405, .03, .27];
+AWFX[39] = .387; FXN[39] = 'B'; FXA[39] = 'B'; /* 기본 공격 탄 = fx/c39n·c39a (영등 창 찌르기를 남색·번개빛으로) */
+SKNAME[39] = '하늬 방벽'; SKEL[39] = 'bolt';
+SKDESC[39] = '4초 동안 바닷바람 방벽을 세워 같은 줄 아군이 받는 피해를 40% 줄이고, 막아 낸 공격만큼 앞의 적에게 번개를 되갚습니다(최대 5번). ★이 오를수록 방벽이 0.5초씩 길어집니다.';
+SKLINE[39] = '바다를 건너온 바람이다!'; AWK.line[39] = '폭풍아, 내 방벽이 되어라!';
+CO_SAY[39] = ['바람이 바뀐다.', '내 뒤로 서.', '비바람이 온다!', '하늬 방벽!'];
+JCH.push(39); JCOST[39] = 2; JROLE[39] = 'tank'; JROOT.하늘.push(39);
+const JSPEC40 = { n: '바람 자매', m: [29, 39], d: '영등·하늬 · 두 사람 공격 속도 +20%' }; JSPEC.push(JSPEC40);
+const JSKHN = { cut: 0.4, dur: 4, durS: 0.5, bolt: 0.3, max: 5 }; /* 봇 시험으로 맞출 값 · cut = 받는 피해 줄임 */
+{ const k = fxKey(39, 0), ka = fxKey(39, 1); JWPN[39] = k; JSKT[39] = ka; needImg(k); needImg(ka); }
+JSKN[39] = (u, D) => { u.wallT = J.ft + JSKHN.dur + JSKHN.durS * Math.max(0, (u.u.star || 1) - 1); u.wallD = D; u.wallN = 0; J.fx.push({ k: 'ring', x: u.x + 26, y: u.y, R: 40, t: 0, col: '#a8b8ff' }); };
+const jHnWall = t => { if (!J || J.phase !== 'fight' || !t || !t.u) return null; for (const h of J.us) if (!h.dead && h.u && h.u.ch === 39 && h.wallT > J.ft && h.r === t.r) return h; return null; };
+{ const a = jHurt; jHurt = function (u, d) { const h = jHnWall(u); if (h) { d *= 1 - JSKHN.cut; if (h.wallN < JSKHN.max) { const e = J.en.filter(e => !e.dead && e.hp > 0).sort((p, q) => (Math.abs(p.y - h.y) - Math.abs(q.y - h.y)) || (p.x - q.x))[0]; if (e) { h.wallN++; jHit(e, h.wallD * JSKHN.bolt, 'bolt'); J.fx.push({ k: 'ring', x: e.x, y: e.y, R: 18, t: 0, col: '#fff08a' }); } } } return a(u, d); }; }
+{ const a = jStart; jStart = function () { a(); if (!J || J.phase !== 'fight' || !jSynOn('spec', JSPEC40.n)) return; const L = J.us.filter(u => u.u && JSPEC40.m.includes(u.u.ch)); for (const u of L) u.as *= 1.2;
+  if (!J.hnSay) { const h = L.find(u => u.u.ch === 39), y = L.find(u => u.u.ch === 29); if (h && y) { J.hnSay = 1; [[h, '꽃샘은 네가, 비바람은 내가.'], [y, '언니는 늘 늦게 와.'], [h, '바다를 건너오느라 그렇지.']].forEach(([o, s], i) => setTimeout(() => { if (J && J.phase === 'fight' && !o.dead) J.fx.push({ k: 'skname', x: o.x, y: o.y - 50 * (o.sc || 1), s, t: 0, col: '#d8e0ff' }); }, 300 + i * 1300)); } } }; }
+window.__jHnT = { hurt: (u, d) => jHurt(u, d), sk: (u, D) => JSKN[39](u, D) }; /* 자동 시험용 */
+JBK2.forEach(b => { if (b[1] === 'pairs') b[0] = '짝 ' + JSPEC.length + '개'; });
 /* ---------- 그믐의 맹세 (기획 8의 3): 스스로 고르는 어려움. 일반 층과 그믐의 탑 모두에 걸린다. 첫 결말 뒤에 열린다 ---------- */
 const OATHS = [ // [id, 이름, 최대 단계, 단계당 점수, 효과]
   ['hp', '단단한 요괴', 3, 1, '적 체력 +20%씩'],
