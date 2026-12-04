@@ -45,6 +45,8 @@ graftkorea.com 은 Cloudflare Worker `moneybook-sync` 가 맡는다(가계부 �
 1. 전체 코드 백업.
 2. `graft_site.js` 내용을 코드 맨 아래에 붙여 넣기.
 3. `async function route(` 안 `if (method === 'OPTIONS') …` 줄 바로 아래에 한 줄:
-   `  { const site = graftSite(path, method); if (site) return site; }`
+   `  try { const site = typeof graftSite === 'function' ? graftSite(path, method) : null; if (site) return site; } catch (e) {}`
 4. Deploy. (기존 homePage 함수는 남아 있어도 쓰이지 않음)
 - 12/4 시험: 1st 저장소 sync-server/worker.js 에 합쳐 돌려 봄 → 새 주소 200, /app·/privacy·/terms·/health 그대로, 없는 주소 404 그대로.
+- 12/4 첫 반영 사고: 한 줄만 들어가고 graftSite 덩어리가 빠져 사이트 전체 500(/app·/api 포함). 한 줄 지워 복구.
+  → 넣는 한 줄을 안전한 형태로 바꿈(함수가 없거나 오류가 나도 기존 화면으로 넘어감).
