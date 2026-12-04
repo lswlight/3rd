@@ -17,3 +17,4 @@ graftkorea.com 은 Cloudflare Worker `moneybook-sync` 가 맡는다(가계부 �
 - `homePage.js`: 맨 위 `const HOME_ICON`(앱 아이콘 3개, 작은 webp 그림을 코드 안에 넣음) + 새 homePage. PC에서는 앱 카드 3칸 가로, 휴대폰은 세로. 첫 화면에만 쓰는 꾸밈(<style>)을 함께 넣어 다른 페이지 모양은 그대로.
 - `footer.txt`: shell 함수 안 `<p class="foot">…</p>` 한 줄을 이 줄로 바꿈(회사 공통 꼬리말: 문의 · 자동가계부 · 그믐 · 개인정보처리방침 · 이용약관).
 - 아이콘 출처: 자동가계부 1st/expense-app/docs/store/icon-512.png, 앨범 박스 1st/photo-location-app/tools/icon_source.png, 그믐 game/geumeum/release/android_patch/res/mipmap-xxxhdpi/ic_launcher.png.
+- 12/4 반영 확인: 리뉴얼 첫 화면(PC 3칸·아이콘) 정상, 그림 깨짐·오류 없음, /app·/privacy·/terms 200. 꼬리말은 아직 예전 줄(「· 자동가계부 · 문의」 / 「앱 소개」) — 다시 바꿔야 함.
