@@ -23,3 +23,28 @@ graftkorea.com 은 Cloudflare Worker `moneybook-sync` 가 맡는다(가계부 �
 - 첫 화면 순서를 「회사 소개(이름 뜻·하는 일·일하는 방식) → 만든 앱과 게임 → 회사 정보」로 바꿈. 맨 위는 회사 소개 큰 상자(PC: 왼쪽 글 + 오른쪽 앱 아이콘 3개).
 - 바꾼 곳은 `homePage.js` 의 `function homePage()` 만. `HOME_ICON` 줄·꼬리말·다른 함수는 그대로.
 - 가독성 보강: 소개 글을 짧게 끊고 글씨를 키움(17.5px)·진하게, 「하는 일」「일하는 방식」 카드 글씨·제목 크게, 앱 이름은 초록 꼬리표로. 이모지 아이콘은 빼고 「하는 일」엔 실제 앱 아이콘, 「일하는 방식」엔 01·02·03 번호.
+
+## 12/4 전면 리뉴얼 (graft_site.js) — Minimal Technology × Premium SaaS
+`homePage.js` 대신 **`graft_site.js`** 를 쓴다(반영되면 `homePage.js` 는 예전 기록).
+
+### 기존 사이트 분석 (12/4 접속)
+- graftkorea.com: `/` 첫 화면(앱 소개 위주), `/app` 자동가계부 안내(APK 내려받기·설치·FAQ), `/privacy`, `/terms`, `/api/*` 가족 공유 서버, `/health`. `/products`·`/about`·`/contact` 는 없음(404).
+- game.graftkorea.com: 그믐 소개(이야기·게임 방식·캐릭터·STAGE·각성·개발 현황·환불 안내), `/privacy`.
+- 로고 그림은 없음(글자 「GRAFT」만). 새 로고는 줄기에 가지가 접붙은 모양 + GRAFT 글자.
+- 제품 이름·기능·설명은 위 페이지에 있는 내용만 옮김. 연혁·실적·전화번호 등 확인 안 된 내용은 넣지 않음.
+
+### 구조
+- 주소: `/` Home · `/products` · `/products/moneybook` · `/products/album-box` · `/products/geumeum` · `/about` · `/contact` · `/sitemap.xml`
+- `graftSite(path, method)` 가 위 주소만 처리하고 나머지는 null → 기존 route() 가 그대로 처리(/app·/privacy·/terms·/api 안전).
+- 제품 내용은 맨 위 `G_PRODUCTS` 배열 한 곳에서 고침. 새 제품은 배열에 하나 더하면 목록·상세·푸터·사이트맵에 다 반영.
+- 기술: 기존 Worker(빌드 없는 JS) 유지. Next.js 로 옮기면 /api·/app 과 같은 주소를 나눠야 해서 위험 → 같은 디자인을 순수 HTML/CSS/JS 로 구현. 글꼴 Inter + Pretendard(CDN), 스크롤 등장 효과는 IntersectionObserver(움직임 줄이기 설정 존중), 페이지 이동은 View Transitions.
+- 디자인 값: 배경 #F5F5F0 · 어두운 칸 #111827 · 글자 #111827/#6B7280 · 강조 #2563EB · 선 #E5E7EB · 카드 #FFFFFF.
+- 문의: 실제 서버 기능 없음 → 이메일(mailto, 제목 미리 채움)과 주소 복사 버튼만.
+
+### Worker 에 넣는 법
+1. 전체 코드 백업.
+2. `graft_site.js` 내용을 코드 맨 아래에 붙여 넣기.
+3. `async function route(` 안 `if (method === 'OPTIONS') …` 줄 바로 아래에 한 줄:
+   `  { const site = graftSite(path, method); if (site) return site; }`
+4. Deploy. (기존 homePage 함수는 남아 있어도 쓰이지 않음)
+- 12/4 시험: 1st 저장소 sync-server/worker.js 에 합쳐 돌려 봄 → 새 주소 200, /app·/privacy·/terms·/health 그대로, 없는 주소 404 그대로.
