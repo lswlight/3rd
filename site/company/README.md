@@ -51,3 +51,4 @@ graftkorea.com 은 Cloudflare Worker `moneybook-sync` 가 맡는다(가계부 �
 - 12/4 첫 반영 사고: 한 줄만 들어가고 graftSite 덩어리가 빠져 사이트 전체 500(/app·/api 포함). 한 줄 지워 복구.
   → 넣는 한 줄을 안전한 형태로 바꿈(함수가 없거나 오류가 나도 기존 화면으로 넘어감).
 - 12/4 반영 확인(재시도 성공): 새 페이지 7개 + /sitemap.xml 200, /app·/privacy·/terms·/health 200, /api OPTIONS 200, 없는 주소 404 그대로. game.graftkorea.com 200. PC·휴대폰 화면 정상, 깨진 그림 0, 가로 넘침 없음.
+- 12/4 문의 버튼: PC 에 기본 메일 앱이 없으면 mailto 가 「앱 선택」 창을 띄움 → 「Gmail로 보내기」(웹 Gmail 쓰기 화면, 새 탭) 버튼을 앞에 두고 「메일 앱으로 보내기」는 옆에 남김(Contact 두 카드 + 문의 칸).

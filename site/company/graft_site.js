@@ -278,6 +278,7 @@ transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .
 .mail a{color:var(--text);font-weight:600;border-bottom:1px solid var(--line)}
 .copy{font-size:13px;font-weight:600;color:var(--accent);padding:4px 10px;border-radius:999px;background:#EAF1FE}
 .copy:hover{background:#DCE8FD}
+.mbtns{display:flex;flex-wrap:wrap;gap:10px}
 /* 페이지 머리 */
 .page-hd{padding:clamp(56px,8vw,104px) 0 clamp(40px,5vw,64px)}
 .page-hd .h-lg{margin:18px 0 18px;max-width:14em}
@@ -401,6 +402,9 @@ const gAr = '<span class="ar" aria-hidden="true">→</span>';
 const gPill = (p) => `<span class="pill${p.live ? ' live' : ''}">${p.status}</span>`;
 const gExt = (href) => /^https?:/.test(href) && !href.startsWith(G_ORIGIN) ? ' target="_blank" rel="noopener"' : '';
 const gMailto = (subject) => `mailto:${G_CONTACT}?subject=${encodeURIComponent(subject)}`;
+// 웹 Gmail 쓰기 화면(받는 사람·제목 채움). PC 에 기본 메일 앱이 없어도 바로 열림.
+const gGmail = (subject) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(G_CONTACT)}&su=${encodeURIComponent(subject)}`;
+const gMailBtns = (subject, cls) => `<div class="mbtns"><a class="btn ${cls}" href="${gGmail(subject)}" target="_blank" rel="noopener">Gmail로 보내기 <span class="ar" aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="${gMailto(subject)}">메일 앱으로 보내기</a></div>`;
 
 function gMedia(p, big) {
   const c = p.cover;
@@ -499,7 +503,7 @@ function gCtaSection() {
   return `<section class="sec" aria-labelledby="cta-h"><div class="wrap"><div class="cta-box rv">
 <div><span class="eyebrow">Contact</span><h2 class="h-lg" id="cta-h">함께 만들 아이디어가<br>있으신가요?</h2>
 <p class="lede" style="margin-top:18px">제휴·협업 제안과 서비스 문의를 이메일로 받습니다. 보내 주신 내용을 확인한 뒤 답장드립니다.</p></div>
-<div class="acts"><a class="btn btn-primary" href="${gMailto('[GRAFT] 제휴·협업 문의')}">이메일로 문의하기 ${gAr}</a>
+<div class="acts">${gMailBtns('[GRAFT] 제휴·협업 문의', 'btn-primary')}
 <span class="mail"><a href="mailto:${G_CONTACT}">${G_CONTACT}</a><button class="copy" type="button" data-copy="${G_CONTACT}">복사</button></span></div>
 </div></div></section>`;
 }
@@ -656,16 +660,16 @@ function gContact() {
 <section class="page-hd"><div class="wrap">
 <span class="eyebrow rv">Contact</span>
 <h1 class="h-lg rv d1">무엇이든 편하게<br>문의해 주세요.</h1>
-<p class="lede rv d2">모든 문의는 이메일로 받습니다. 아래 버튼을 누르면 메일 앱이 열리고, 제목이 미리 채워집니다.</p>
+<p class="lede rv d2">모든 문의는 이메일로 받습니다. 「Gmail로 보내기」를 누르면 받는 사람과 제목이 채워진 메일 쓰기 화면이 새 탭으로 열립니다. 다른 메일을 쓰신다면 주소를 복사해 보내 주세요.</p>
 </div></section>
 <section style="padding-bottom:clamp(72px,10vw,136px)"><div class="wrap">
 <div class="ways">
 <div class="way rv d1"><span class="eyebrow">Partnership</span><h2>제휴·협업 문의</h2><p>함께 만들고 싶은 아이디어나 제휴 제안이 있다면 알려 주세요.</p>
 <ul><li>제안 내용과 원하는 일정</li><li>회사(또는 이름)와 답장받을 연락처</li></ul>
-<a class="btn btn-primary" href="${gMailto('[GRAFT] 제휴·협업 문의')}" style="align-self:flex-start">제휴 문의 메일 보내기 ${gAr}</a></div>
+${gMailBtns('[GRAFT] 제휴·협업 문의', 'btn-primary')}</div>
 <div class="way rv d2"><span class="eyebrow">Support</span><h2>서비스 문의</h2><p>앱 사용 중 불편한 점, 기록되지 않는 알림, 환불 관련 문의를 받습니다.</p>
 <ul><li>제품 이름(자동가계부 · 앨범 박스 · 그믐)</li><li>휴대폰 기종과 겪은 문제</li></ul>
-<a class="btn btn-dark" href="${gMailto('[GRAFT] 서비스 문의')}" style="align-self:flex-start">서비스 문의 메일 보내기 ${gAr}</a></div>
+${gMailBtns('[GRAFT] 서비스 문의', 'btn-dark')}</div>
 </div>
 <div class="info rv"><div><small>이메일</small><b><a href="mailto:${G_CONTACT}">${G_CONTACT}</a></b> <button class="copy" type="button" data-copy="${G_CONTACT}">복사</button></div><div><small>상호</small><b>GRAFT</b></div><div><small>대표</small><b>SANGWOO LEE</b></div></div>
 <p class="muted rv" style="font-size:14px;margin-top:20px">그믐 유료 아이템 환불은 <a href="${G_GAME}/#refund"${gExt(G_GAME)} style="text-decoration:underline;text-underline-offset:3px">환불 안내</a>, 자동가계부 사용법은 <a href="/app" style="text-decoration:underline;text-underline-offset:3px">설치 안내</a>에서 먼저 확인할 수 있습니다.</p>
