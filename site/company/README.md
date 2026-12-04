@@ -4,3 +4,7 @@ graftkorea.com 은 Cloudflare Worker `moneybook-sync` 가 맡는다(가계부 �
 첫 화면만 바꾸려면 Worker 코드에서 `function homePage() {` 부터 `function appPage()` 바로 앞까지를 `homePage.js` 내용으로 바꾼다. 다른 함수는 건드리지 않는다.
 
 앱 목록 순서: 자동가계부 → 앨범 박스 → 그믐: 달을 훔친 자. 새 앱이 생기면 `${app({...})}` 한 줄을 더한다.
+
+## 12/4 Worker 이름 변경
+- `moneybook-sync` → **`graftkorea`** (사용자가 Cloudflare 대시보드에서 변경). graftkorea.com 연결·데이터베이스는 그대로.
+- 1st 저장소 `sync-server/wrangler.toml` 의 `name = "moneybook-sync"` 를 `graftkorea` 로 바꿔야 함(가계부 방에 알릴 것). 안 바꾸고 wrangler 로 배포하면 Worker 가 하나 더 생김.
