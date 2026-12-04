@@ -6294,6 +6294,7 @@ const jRoleOf = u => (u.fz && u.fz.m ? u.fz.m.map(c => JROLE[c] || 'ranged') : [
 { const a = jSkill; jSkill = function (u) { if (!u || !u.rowHeal || !J || !J.us) return a(u); const hp0 = J.us.map(o => o.hp); const r = a(u); J.us.forEach((o, i) => { if (!o.dead && o.hp > hp0[i]) o.hp = Math.min(o.mhp, o.hp + (o.hp - hp0[i]) * u.rowHeal); }); return r; }; }
 /* 준비 때 진판 아래쪽에 줄 이름 · 역할이 맞으면 캐릭터 발밑에 작은 표시 */
 { const a = jDraw; jDraw = function () { a(); if (!J || G.mode !== 'jin' || J.tut || J.phase !== 'prep' || J.fork || J.bagOpen || J.sellPop || J.sortie || J.fzPanel) return; ctx.save(); ctx.setTransform(SC, 0, 0, SC, 0, 0); try {
+    if (J.drag) /* 줄 이름은 캐릭터를 끌어 옮길 때만 보임(사용자 12/4: 계속 나오지 말게) */
     for (let c = 0; c < 3; c++) { const t = jTile(c, 4), y = t.y + t.h * 0.32, s1 = JROWN[c][0] + ' · ' + JROWN[c][1]; ctx.font = '700 9px ' + FONT_UI; const w = ctx.measureText(s1).width + 10; ctx.globalAlpha = 0.85; ctx.fillStyle = 'rgba(20,14,8,.78)'; ctx.fillRect(t.x - w / 2, y - 7, w, 13); ctx.globalAlpha = 1; text(s1, t.x, y + 3, 9, ['#bfe4ff', '#ffcf8a', '#ffb0a0'][c], 'center'); }
     for (const k in J.board) { const u = J.board[k]; if (!u || u.yk) continue; const [c, r] = k.split(',').map(Number); if (!jRoleOf(u).some(q => jRowFit(q, c))) continue; const t = jTile(c, r); ctx.fillStyle = ['#6fb4ff', '#ffb050', '#ff7a6a'][c]; ctx.beginPath(); ctx.arc(t.x - 16 * t.s, t.y + 4 * t.s, 3.2, 0, TAU); ctx.fill(); ctx.strokeStyle = '#1a1208'; ctx.lineWidth = 1; ctx.stroke(); }
   } finally { ctx.restore(); } }; }
