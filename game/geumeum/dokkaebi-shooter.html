@@ -5975,15 +5975,15 @@ function jForkRects() { const F = J.fork, S = jFzSpecs(F.ch), R = { star: { x: J
 { const a = jDown; jDown = function (ev) { const F = J && J.fork; if (G.mode === 'jin' && F && J.phase === 'prep') { const p = jPos(ev), R = jForkRects(); if (jIn(p, R.star)) return jForkPick('star'); if (jIn(p, R.later)) return jForkPick('later'); for (const o of R.sp) if (jIn(p, o.r)) { if (jFzOk(F.ch, o.s)) jForkPick(o.s.n); else jToast('재료가 모자라 아직 합체할 수 없어요'); return; } return; } return a(ev); }; }
 { const a = jStart; jStart = function () { if (J) J.fork = null; return a(); }; }
 /* ---------- 기획 36 ②③: 왼쪽 진영 막대 · 누르고 있으면 그 진영만 밝게 ---------- */
-const JRB = { x: 4, y: 52, w: 104, h: 19 };
+const JRB = { x: 4, y: 52, w: 92, h: 15 }; /* 12/4 사용자 「화면 가린다」: 19 → 15 · 104 → 92 */
 const jRootRows = () => jSyn().filter(o => o.g === 'root' && o.n > 0).sort((a, b) => b.lv - a.lv || b.n - a.n).slice(0, 6);
 { const a = jSynChips; jSynChips = function (SY) { return a(SY.filter(o => o.g !== 'root')); }; } /* 위쪽 칩에서는 진영을 빼고 막대로 */
-function jDrawRootBar() { if (!J || J.tut || J.synPin || J.synHold || J.fork || J.bagOpen || J.sortie) return; const R = jRootRows(); if (!R.length) return; ctx.save();
-  R.forEach((o, i) => { const y = JRB.y + i * (JRB.h + 2), on = o.lv > 0, near = !on && o.n === o.need - 1, hl = J.rootHL === o.k; ctx.globalAlpha = (J.phase === 'fight' ? 0.6 : 1) * (on || hl ? 1 : near ? 0.7 + 0.3 * Math.abs(Math.sin(G.time * 3)) : 0.55); /* 싸울 때는 뒤 캐릭터가 보이게 흐리게 */
-    ctx.fillStyle = hl ? 'rgba(70,50,20,.9)' : on ? 'rgba(40,28,12,.72)' : 'rgba(16,16,24,.6)'; ctx.fillRect(JRB.x, y, JRB.w, JRB.h); ctx.fillStyle = o.col; ctx.fillRect(JRB.x, y, 4, JRB.h); ctx.fillRect(JRB.x + 7, y + 4, 11, 11);
+function jDrawRootBar() { if (!J || J.tut || J.synPin || J.synHold || J.fork || J.bagOpen || J.sortie || J.drag) return; /* 끌어 옮길 때는 숨김 */ const R = jRootRows(); if (!R.length) return; ctx.save();
+  R.forEach((o, i) => { const y = JRB.y + i * (JRB.h + 2), on = o.lv > 0, near = !on && o.n === o.need - 1, hl = J.rootHL === o.k; ctx.globalAlpha = (J.phase === 'fight' ? 0.55 : 0.85) * (on || hl ? 1 : near ? 0.7 + 0.3 * Math.abs(Math.sin(G.time * 3)) : 0.5); /* 싸울 때는 뒤 캐릭터가 보이게 흐리게 */
+    ctx.fillStyle = hl ? 'rgba(70,50,20,.9)' : on ? 'rgba(40,28,12,.72)' : 'rgba(16,16,24,.6)'; ctx.fillRect(JRB.x, y, JRB.w, JRB.h); ctx.fillStyle = o.col; ctx.fillRect(JRB.x, y, 4, JRB.h); ctx.fillRect(JRB.x + 7, y + 3, 9, 9);
     if (on || hl) { ctx.strokeStyle = o.col; ctx.lineWidth = 1; ctx.strokeRect(JRB.x + 0.5, y + 0.5, JRB.w - 1, JRB.h - 1); }
-    ctx.font = '700 12px ' + FONT_UI; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = on ? '#ffe9b0' : '#e0dccf'; ctx.fillText(o.k, JRB.x + 22, y + JRB.h / 2 + 1); ctx.font = '700 11px ' + FONT_UI; ctx.fillText(o.n + '/' + o.need, JRB.x + 58, y + JRB.h / 2 + 1);
-    for (let d = 0; d < 4; d++) { ctx.beginPath(); ctx.arc(JRB.x + 80 + d * 6, y + JRB.h / 2, 2.3, 0, TAU); ctx.fillStyle = d < o.n ? o.col : 'rgba(255,255,255,.18)'; ctx.fill(); } });
+    ctx.font = '700 10px ' + FONT_UI; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillStyle = on ? '#ffe9b0' : '#e0dccf'; ctx.fillText(o.k, JRB.x + 19, y + JRB.h / 2 + 1); ctx.font = '700 9px ' + FONT_UI; ctx.fillText(o.n + '/' + o.need, JRB.x + 50, y + JRB.h / 2 + 1);
+    for (let d = 0; d < 4; d++) { ctx.beginPath(); ctx.arc(JRB.x + 70 + d * 5.5, y + JRB.h / 2, 2, 0, TAU); ctx.fillStyle = d < o.n ? o.col : 'rgba(255,255,255,.18)'; ctx.fill(); } });
   ctx.restore(); }
 { const a = jDraw; jDraw = function () { a(); if (!J || G.mode !== 'jin') return; ctx.save(); ctx.setTransform(SC, 0, 0, SC, 0, 0); try { jDrawRootBar();
     if (J.rootHL && J.phase === 'prep' && J.shop) for (let i = 0; i < J.shop.length; i++) { const ch = J.shop[i], b = JUI.shop(i); if (ch == null) continue; if (jRootOf(ch) === J.rootHL) { ctx.strokeStyle = JROOTC[J.rootHL]; ctx.lineWidth = 3; ctx.shadowColor = JROOTC[J.rootHL]; ctx.shadowBlur = 10; ctx.strokeRect(b.x - 1, b.y - 1, b.w + 2, b.h + 2); ctx.shadowBlur = 0; } else { ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(b.x, b.y, b.w, b.h); } }
@@ -6221,7 +6221,7 @@ jDrawFzPanel = function () { const F = J.fzPanel, ch = F.ch, B = JFZP, room = jF
 { const a = jBookCard; jBookCard = function (i, sel) { const P = a(i, sel); if (JBK2[i][1] === 'fz' && P.length === 3) P[2] += '<div style="width:100%;margin-top:1cqw;padding:.8cqw 1.2cqw;background:rgba(60,40,110,.7);border:.2cqw solid #c8b0ff;border-radius:.8cqw;text-align:left;font:500 2.1cqw/1.45 Pretendard,sans-serif;color:#fff2d8">🌈 <b style="color:#d8c8ff">큰 합체</b> 5엽전 중심 ★5 + 짝 ★2 → 세기 ' + J13.fzKBig + '배(일반 ' + J13.fzK + '배) · 달빛 삼인·도깨비 한집안·명부 삼인·오작교 · 합체 수: Stage 1~10 2명 · 11~20 3명 · 21~30 4명</div>'; return P; }; }
 window.__jBigAuto = () => { if (!J) return; for (const s of JBIG) if (jBigReady(s)) jBigManual(s); }; /* 시험 봇 */
 /* ---------- 왼쪽 위 진영 막대 접기/펴기(사용자): 맨 위 「진영 ▴/▾」 탭, 상태는 기기에 기억 ---------- */
-const JRF = { x: 4, y: 52, w: 104, h: 17 };
+const JRF = { x: 4, y: 52, w: 92, h: 15 };
 J13.rootFold = (() => { try { return localStorage.getItem('geumeum-rootfold') === '1'; } catch (_) { return false; } })();
 const jRootTabOn = () => J && !J.tut && !J.synPin && !J.synHold && !J.fork && !J.bagOpen && !J.sortie && jRootRows().length > 0;
 function jRootFit() { const n = Math.max(1, jRootRows().length), top = JRF.y + JRF.h + 2; if (J13.rootFold) { JRB.x = -9999; JRB.y = top - n * (JRB.h + 2); } else { JRB.x = 4; JRB.y = top; } } /* 접으면 아래 장비 줄이 탭 바로 밑으로 올라오게 */
