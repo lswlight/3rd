@@ -6383,6 +6383,19 @@ for (const k of ['reroll', 'xp', 'ask']) { const r = JUI[k]; Object.defineProper
 { const a = jNext; jNext = function () { if (J && J.tut && J.night >= 3) return jOver(J.lan > 0); return a(); }; }
 { const a = jToast; jToast = function (s) { if (J && J.tut && typeof s === 'string') s = s.replace(' · 「배치 캐릭터 추가」로 늘려요', ''); return a(s); }; }
 JIN.tutReward = 10;
+/* ---------- 지시서 작업 2 (12/11): 로비 1차 노출 = 도깨비체스 + 짝 맞추기 노점만 ----------
+   슈팅(「슈팅 · 탑 오르기」 #stTower)은 제거 대상: 코드는 그대로 두고 로비에서 숨김. 개발판 보기에서만 도깨비체스 「☰ 더보기」 맨 아래 「슈팅 · 탑 오르기(개발판)」로 들어감.
+   책방·도감 / 게시판·임무 / 오락실(제작 중 장표) / 정자·동료 / 대장간·장비 / 복주머니 가게는 로비에서 숨기고 도깨비체스 「☰ 더보기」 2차 메뉴로 옮김(누르면 예전 로비 버튼과 똑같이 열림, 잠김 안내도 같음) */
+const JLOB = { hide: ['stTower', 'eqCard', 'btnShop', 'btnChar', 'btnMis', 'btnDex'], more: [['btnDex', '📚 요괴 도감'], ['btnMis', '📜 임무'], ['arc', '🕹 오락실'], ['btnChar', '🏯 정자 · 동료'], ['eqCard', '⚒ 대장간 · 장비'], ['btnShop', '👛 복주머니 가게']] };
+{ const st = document.createElement('style'); st.textContent = JLOB.hide.map(id => '#ovTitle #' + id).join(',') + '{display:none!important}.g-more{position:absolute;top:6cqw;right:1.6cqw;z-index:9;display:flex;flex-direction:column;gap:.5cqw;background:rgba(20,14,8,.96);border:.25cqw solid #c8a060;border-radius:1.2cqw;padding:1cqw}.g-more button{font-size:1.7cqw;text-align:left;padding:.6cqw 1.4cqw;background:rgba(60,36,16,.9);border:.2cqw solid #8a6a3a;border-radius:.8cqw;color:#fff2d8}.g-more button.dev{border-color:#6fc4ff;color:#9fd8ff}.g-more button.shut{opacity:.55}'; document.head.appendChild(st); }
+function jMoreOpen() { const old = jinOv.querySelector('.g-more'); if (old) { old.remove(); return; }
+  const L = JLOB.more.map(([id, n]) => { const el = id === 'arc' ? null : $(id), sh = el && el.classList.contains('shut'); return '<button type="button" data-m="' + id + '"' + (sh ? ' class="shut"' : '') + '>' + n + (sh ? ' 🔒' : '') + '</button>'; }).join('') + (TEST_UNLOCK ? '<button type="button" class="dev" data-m="shoot">🏹 슈팅 · 탑 오르기(개발판)</button>' : '');
+  jinOv.insertAdjacentHTML('beforeend', '<div class="g-more">' + L + '</div>');
+  jinOv.querySelectorAll('.g-more [data-m]').forEach(b => b.onclick = ev => { ev.stopPropagation(); const m = b.dataset.m; jinOv.querySelector('.g-more').remove();
+    if (m !== 'shoot') { const el = m === 'arc' ? null : $(m); if (el && el.classList.contains('shut')) return toast(el.dataset.lock || '아직 잠겨 있습니다'); }
+    jinOv.hidden = true; jinOv.classList.remove('stg2'); toTitle(); audioInit();
+    if (m === 'arc') openArcade(); else if (m === 'shoot') showD(1); else { const el = $(m); if (el) el.click(); } }); }
+{ const a = jStageMenu; jStageMenu = function () { const r = a.apply(this, arguments); const top = jinOv.querySelector('.g-top'); if (top && !top.querySelector('[data-g="more"]')) { top.insertAdjacentHTML('beforeend', '<button type="button" class="g-b" data-g="more">☰ 더보기</button>'); top.querySelector('[data-g="more"]').onclick = ev => { ev.stopPropagation(); jMoreOpen(); }; } return r; }; }
 /* ---------- 그믐의 맹세 (기획 8의 3): 스스로 고르는 어려움. 일반 층과 그믐의 탑 모두에 걸린다. 첫 결말 뒤에 열린다 ---------- */
 const OATHS = [ // [id, 이름, 최대 단계, 단계당 점수, 효과]
   ['hp', '단단한 요괴', 3, 1, '적 체력 +20%씩'],
