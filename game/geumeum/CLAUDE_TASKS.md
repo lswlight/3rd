@@ -51,7 +51,7 @@
 - **파일:** `game/geumeum/dokkaebi-shooter.html` (로비 `#ovTitle.street`, 건물 버튼 `#stGo`·`#stTower`·`#btnArcade`·`#btnDex`·`#btnMis`), `game/geumeum/README.md`
 - **완료 기준 (Android):** 처음 켠 화면에서 슈팅 버튼이 보이지 않고, 도깨비체스 진입이 로비에서 1탭이다. 슈팅 코드가 지워지지 않았는지, 개발판에서 슈팅 진입로가 README에 적힌 대로 남아 있는지 확인한다.
 
-## [ ] 작업 3. 도깨비체스 초반 3 Stage의 경제·해금을 단순화한다
+## [x] 작업 3. 도깨비체스 초반 3 Stage의 경제·해금을 단순화한다
 
 - **목표:** Stage 1~3에서는 "카드 사고 합치고 배치하기"만 배우게 한다.
 - **할 일:**
@@ -60,7 +60,7 @@
   - Stage 4부터 손님 1종, Stage 5부터 보따리 장비가 열린다는 안내를 진법 책에 한 줄로 추가한다.
   - PvP를 위해, 이 단순화는 PvE 초반 해금에만 적용하고, 카드·경제의 기본 규칙 자체는 바꾸지 않는다.
 - **파일:** `game/geumeum/dokkaebi-shooter.html` (`J13`, `JBAG`, `JEQX`, `JGUEST`, `jBook`, `JIN`), `game/geumeum/README.md`
-- **완료 기준 (Android + 봇):** `node test/jin_sim.js`로 Stage 1~3을 돌렸을 때 통과율이 55~65% 범위 안에 들고, 실제 플레이에서 3판 안에 ★3 캐릭터 1개를 만들 수 있다. Stage 4 진입 시 "새로운 것(손님)이 열렸다"는 안내가 한 번만 뜬다.
+- **완료 기준 (Android + 봇):** `node test/jin_sim.js`로 Stage 1~3을 돌렸을 때 Stage 1 통과율이 55~65% 범위 안에 들고, Stage 2·3은 12월 4일 목표 곡선(41%·26%) 수준이며(12/11 Lee 결정: Stage 2·3 적 세기는 그대로), 실제 플레이에서 3판 안에 ★3 캐릭터 1개를 만들 수 있다. Stage 4 진입 시 "새로운 것(손님)이 열렸다"는 안내가 한 번만 뜬다.
 
 ## [ ] 작업 4. 성능·용량 다이어트 1차 (그림·영상 중복부터)
 
