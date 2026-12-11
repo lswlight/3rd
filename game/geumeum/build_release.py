@@ -39,7 +39,7 @@ try:
     for _f in os.listdir('release/www/assets'):
         _p='release/www/assets/'+_f; _b=os.path.getsize(_p)
         if _f.endswith('.jpg'): _fmt=('JPEG',dict(quality=80,optimize=True,progressive=True))
-        elif _f.endswith('.webp') and _b>=150000 and not _re.fullmatch(r'cut\d+x\.webp',_f): _fmt=('WEBP',dict(quality=80,method=6))  # 작업 4(12/11): 같은 품질 80, 압축만 더 꼼꼼히(4→6)  # 캐릭터 원본 일러스트(cutNNx)는 화질 그대로
+        elif _f.endswith('.webp') and _b>=150000 and not _re.fullmatch(r'cut\d+x\.webp',_f) and _Im.open(_p).width<2000: _fmt=('WEBP',dict(quality=80,method=6))  # 캐릭터 원본 일러스트(cutNNx)와 고해상도로 키운 그림(가로 2000px 넘음, 예: 하늬 aw40, 12/11)은 화질 그대로 · 작업 4(12/11): 품질 80 그대로, 압축만 꼼꼼히(method 4→6)
         else: continue
         _im=_Im.open(_p); _o=_io.BytesIO(); (_im.convert('RGB') if _fmt[0]=='JPEG' else _im).save(_o,_fmt[0],**_fmt[1])
         _n0+=_b
