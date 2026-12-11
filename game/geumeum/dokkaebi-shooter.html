@@ -5131,7 +5131,7 @@ function jDraw() { ctx.setTransform(SC, 0, 0, SC, 0, 0); JINK.spr = J && (J.phas
   for (let i = 0; i < JIN.lanterns; i++) { const x = W / 2 + 84 + i * 9, lit = i < J.lan; ctx.fillStyle = lit ? '#ff8a3a' : '#3a3030'; ctx.fillRect(x - 3, 7, 7, 11); if (lit) { ctx.save(); ctx.globalCompositeOperation = 'lighter'; glow('fire', x, 12, 6, 0.6); ctx.restore(); } } text('목숨 ' + J.lan, W / 2 + 40, 19, 12, '#e8dcc0');
   // 뿌리 목록(왼쪽 위)
   const SY = jSyn().filter(o => o.lv > 0 || (o.n >= 2 && o.n >= o.need - 1)); if (J.synPin || J.synHold) { let ry = 58; for (const o of SY.slice(0, 7)) { const nm = o.name || o.k, s0 = nm + ' ' + o.n + '/' + o.need + (o.lv ? ' · ' + o.d[Math.min(o.d.length, o.lv) - 1] : ''); ctx.font = '10px ' + FONT; const rw = Math.min(300, ctx.measureText(s0).width + 16); ctx.fillStyle = o.lv ? 'rgba(40,30,10,.9)' : 'rgba(20,20,30,.72)'; ctx.fillRect(4, ry - 12, rw, 16); ctx.fillStyle = o.col; ctx.fillRect(4, ry - 12, 4, 16); if (o.g === 'root') { ctx.fillStyle = o.col; ctx.fillRect(12, ry - 9, 9, 9); text(s0, 25, ry, 10, o.lv ? '#ffe9b0' : '#cfcfcf'); } else text(s0, 12, ry, 10, o.lv ? '#ffe9b0' : '#cfcfcf'); ry += 17; } if (SY.length > 7) text('+' + (SY.length - 7) + '개 더 (진법 책)', 8, ry, 9, '#cdb890'); } else jSynChips(SY);
-  if (fight) { text('처치 ' + J.kills + ' · 남은 요괴 ' + J.en.length + ' · ' + Math.max(0, Math.ceil(JIN.fightMax - J.ft)) + '초', W - 6, 46, 13, '#ffd0a0', 'right'); } else if (J.foe) text('요괴 진 ' + J.foe.length + (J.foe.some(f => f.boss) ? ' · 대장' : '') + ' · 보고 우리 진을 고치세요', W - 6, 46, 13, '#ffd0a0', 'right');
+  if (fight) { text('처치 ' + J.kills + ' · 남은 요괴 ' + J.en.length + ' · ' + Math.max(0, Math.ceil(JIN.fightMax - J.ft)) + '초', W - 6, 46, 13, '#ffd0a0', 'right'); } else if (J.foe && !(J.tut && J.msg)) text('요괴 진 ' + J.foe.length + (J.foe.some(f => f.boss) ? ' · 대장' : '') + ' · 보고 우리 진을 고치세요', W - 6, 46, 13, '#ffd0a0', 'right');
   // 아래 띠
   ctx.save(); ctx.fillStyle = 'rgba(30,20,12,.82)'; ctx.fillRect(0, JB.uiY + 2, W, H - JB.uiY); ctx.restore();
   text('대기석', 8, 293, 10, '#cdb890'); for (let i = 0; i < JIN.bench; i++) { const b = JUI.bench(i); ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(b.x, b.y, b.w, b.h); ctx.strokeStyle = 'rgba(255,230,170,.3)'; ctx.strokeRect(b.x, b.y, b.w, b.h); const u = J.bench[i]; if (u && !(J.drag && J.drag.u === u)) jUnitSpr(u, b.x + b.w / 2, b.y + 36, 0.6); }
@@ -6374,6 +6374,15 @@ const jHnWall = t => { if (!J || J.phase !== 'fight' || !t || !t.u) return null;
   if (!J.hnSay) { const h = L.find(u => u.u.ch === 39), y = L.find(u => u.u.ch === 29); if (h && y) { J.hnSay = 1; [[h, '꽃샘은 네가, 비바람은 내가.'], [y, '언니는 늘 늦게 와.'], [h, '바다를 건너오느라 그렇지.']].forEach(([o, s], i) => setTimeout(() => { if (J && J.phase === 'fight' && !o.dead) J.fx.push({ k: 'skname', x: o.x, y: o.y - 50 * (o.sc || 1), s, t: 0, col: '#d8e0ff' }); }, 300 + i * 1300)); } } }; }
 window.__jHnT = { hurt: (u, d) => jHurt(u, d), sk: (u, D) => JSKN[39](u, D) }; /* 자동 시험용 */
 JBK2.forEach(b => { if (b[1] === 'pairs') b[0] = '짝 ' + JSPEC.length + '개'; });
+/* ---------- 지시서 작업 1 (12/11): 배우기 3밤은 「카드 사기 → 배치 → 싸움 시작」만 ----------
+   주막 경제 버튼(카드 바꾸기·배치 추가·같은 진영 뽑기)은 그리지도 누르지도 않음(화면 밖 자리) · 배치 수는 밤마다 2·3·4명(배치 추가 없이)
+   · 3밤째가 끝나면 지더라도 거기서 끝(예전엔 지면 ROUND 4/3으로 넘어감) · 첫 끝냄 보상 달조각 10(JIN.tutReward) */
+const JTUT = { lv: [0, 2, 3, 4], off: { x: -999, y: -999, w: 0, h: 0 } };
+for (const k of ['reroll', 'xp', 'ask']) { const r = JUI[k]; Object.defineProperty(JUI, k, { get: () => (J && J.tut ? JTUT.off : r), configurable: true }); }
+{ const a = jPrepNight; jPrepNight = function () { if (J && J.tut) J.lv = Math.max(J.lv, JTUT.lv[Math.min(3, J.night)] || 2); return a(); }; }
+{ const a = jNext; jNext = function () { if (J && J.tut && J.night >= 3) return jOver(J.lan > 0); return a(); }; }
+{ const a = jToast; jToast = function (s) { if (J && J.tut && typeof s === 'string') s = s.replace(' · 「배치 캐릭터 추가」로 늘려요', ''); return a(s); }; }
+JIN.tutReward = 10;
 /* ---------- 그믐의 맹세 (기획 8의 3): 스스로 고르는 어려움. 일반 층과 그믐의 탑 모두에 걸린다. 첫 결말 뒤에 열린다 ---------- */
 const OATHS = [ // [id, 이름, 최대 단계, 단계당 점수, 효과]
   ['hp', '단단한 요괴', 3, 1, '적 체력 +20%씩'],
@@ -6926,7 +6935,7 @@ function showPrologue() { storyAgain = false; story = PROLOGUE; endI = 0; $('ovC
 function endPrologue() { // 처음 한 번: 이야기가 끝나면 슈팅 1-1로 넘어가지 않고 바로 로비(사용자 12/3)
   if (storyAgain) { storyAgain = false; $('ovEnd').hidden = true; $('btnStorySkip').hidden = true; story = ENDING; return; }
   SAVE.tut.prologue = 1; saveGame(); $('ovEnd').hidden = true; $('btnStorySkip').hidden = true; story = ENDING;
-  G.pick = 0; G.pp = 0; openSelect();
+  G.pick = 0; G.pp = 0; if (!JS().tut) { $('ovCover').hidden = true; $('ovTitle').hidden = true; $('ovArcade').hidden = true; jNew(true); jinGo(); return; } /* 지시서 작업 1(12/11): 처음엔 로비 대신 도깨비체스 배우기 3밤으로 바로 */ openSelect();
 }
 $('btnStorySkip').addEventListener('click', e => { e.stopPropagation(); endPrologue(); });
 /* 기획 9: 「제작 중」 안내 장표. 1층 대장을 처음 깼을 때·결말을 처음 봤을 때 한 번씩, 그 밖에는 메뉴 「오락실」에서 */
