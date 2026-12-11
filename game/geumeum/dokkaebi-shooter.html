@@ -5769,7 +5769,7 @@ function jBookPage(pg, sel) { const ic = e => '<img src="' + jElIconURL(e) + '" 
   if (pg === 4) return ['<div style="display:flex;align-items:center;gap:1cqw;width:100%;justify-content:center">' + jBookFace(18, '') + '<div style="width:5cqw;height:.6cqw;background:' + JELC.bind + ';box-shadow:0 0 1cqw ' + JELC.bind + '"></div>' + jBookFace(0, '') + '</div><div style="width:100%;display:flex;flex-wrap:wrap;gap:.6cqw;margin-top:1cqw">' + Object.keys(JELN).map(e => '<span style="font-size:1.7cqw;color:' + JELC[e] + '">' + ic(e) + JELN[e] + '</span>').join('') + '</div>',
     '<b>같은 속성</b>끼리 가로·세로·대각으로 이웃 → 색 실이 이어져요<br>둘 다 스킬을 쓰면 <b>연계 일격</b><br>같은 속성 <b>3명</b>이 모이면 1.5배, <b>4명</b>이면 2배<br><b>특별 짝</b>: ' + JSPEC.slice(0, 4).map(o => o.n).join(' · ') + ' 등<span class="ex">예) 직녀·한별(오작교)을 붙여 놓으면 연계 일격 2배</span>'];
   if (pg === 5) return ['<div style="display:flex;flex-wrap:wrap;gap:.6cqw;width:100%">' + Object.keys(JGUEST).map(k => '<span class="bk-chip" style="background:#ffcf8a">' + JGUEST[k][0] + '</span>').join('') + '</div><div style="margin-top:1.2cqw;width:100%;text-align:center;font-size:6cqw;color:#ffd76a">▼</div><div style="width:100%;text-align:center;font-size:1.8cqw;color:#e0c890">봉인 요괴 표시</div>',
-    '<b>요괴 보따리</b>: Round를 이기면 보따리(진영은 무작위)<br><b>손님</b>: Round 2·6 보따리와 대장 금 보따리에는 보라 테두리 <b style="color:#c89aff">손님</b> 카드가 한 장 섞여요(판 내내, 최대 3명) · 위 칩을 톡하면 효과<br>다음 Round 준비에서 보상 카드 3장 중 1장 · 대장을 잡으면 <b>금 보따리</b><span class="ex">예) 금두꺼비 손님 → Round 끝마다 엽전 +2</span>'];
+    '<b>요괴 보따리</b>: Round를 이기면 보따리(진영은 무작위)<br><b style="color:#9fe0b0">Stage 1~3은 카드 사고 합치고 배치하기만 · Stage 4부터 손님, Stage 5부터 보따리 장비·장비 가게가 열려요</b><br><b>손님</b>: Round 2·6 보따리와 대장 금 보따리에는 보라 테두리 <b style="color:#c89aff">손님</b> 카드가 한 장 섞여요(판 내내, 최대 3명) · 위 칩을 톡하면 효과<br>다음 Round 준비에서 보상 카드 3장 중 1장 · 대장을 잡으면 <b>금 보따리</b><span class="ex">예) 금두꺼비 손님 → Round 끝마다 엽전 +2</span>'];
   if (pg === 6) { const moon = (t, c, k) => '<div style="text-align:center;width:22%"><div style="width:7cqw;height:7cqw;margin:0 auto;border-radius:50%;background:' + c + ';box-shadow:inset ' + k + ' 0 0 #140e08,0 0 1.5cqw rgba(255,230,160,.5)"></div><small style="font-size:1.6cqw">' + t + '</small></div>';
     return ['<div style="display:flex;justify-content:space-between;width:100%">' + moon('초승', '#ffe9a0', '2.6cqw') + moon('보름', '#fff2c0', '0') + moon('이지러짐', '#d8c890', '-2cqw') + moon('BOSS', '#ff7a5a', '0') + '</div>',
       '<b>초승</b> 요괴가 약한 Round<br><b>보름</b> ★2도 3초 각성 · 요괴 강해짐<br><b>이지러짐</b> 어둠 칸(조합에 안 셈)<br><b>BOSS ROUND</b> Stage는 <b>5번째</b> Round · 긴 밤은 5·10·15<span class="ex">예) Stage: Round 1~4 초승 → 5 BOSS → 6·7 보름</span>']; }
@@ -6396,6 +6396,19 @@ function jMoreOpen() { const old = jinOv.querySelector('.g-more'); if (old) { ol
     jinOv.hidden = true; jinOv.classList.remove('stg2'); toTitle(); audioInit();
     if (m === 'arc') openArcade(); else if (m === 'shoot') showD(1); else { const el = $(m); if (el) el.click(); } }); }
 { const a = jStageMenu; jStageMenu = function () { const r = a.apply(this, arguments); const top = jinOv.querySelector('.g-top'); if (top && !top.querySelector('[data-g="more"]')) { top.insertAdjacentHTML('beforeend', '<button type="button" class="g-b" data-g="more">☰ 더보기</button>'); top.querySelector('[data-g="more"]').onclick = ev => { ev.stopPropagation(); jMoreOpen(); }; } return r; }; }
+/* ---------- 지시서 작업 3 (12/11): Stage 1~3은 「카드 사고 합치고 배치하기」만 ----------
+   PvE 초반 해금만 늦춤(카드·경제 기본 규칙은 그대로, PvP 때도 그대로 쓸 수 있게 Stage 조건으로만 막음)
+   · 손님 카드: Stage 4부터(JOPEN.guest) · 보따리 장비 카드·장비 가게(대장 앞 Round): Stage 5부터(JOPEN.eq)
+   · 카드 확률: Stage 1~3은 진 레벨 표만(J13.oddsMix Stage 섞기는 Stage 4부터, 섞는 식은 그대로)
+   · Stage 4를 처음 시작할 때 「새로 열림: 손님」 안내 한 번(저장 JS().hint.open4) */
+const JOPEN = { guest: 4, eq: 5, odds: 4 };
+const jEarly = k => !!(J && !J.tut && J.chap && J.chap < JOPEN[k]);
+{ const a = jBagCards; jBagCards = function (b) { const L = a(b); if (!jEarly('guest') && !jEarly('eq')) return L; const bad = c => c && ((c.k === 'guest' && jEarly('guest')) || (c.k === 'eq' && jEarly('eq')));
+  if (!L.some(bad)) return L; let spare = []; for (let t = 0; t < 6 && spare.length < 2; t++) for (const c of jBagCards0(b)) if (!bad(c) && !L.some(x => x && x.k === c.k) && !spare.some(x => x.k === c.k)) spare.push(c); return L.map(c => bad(c) ? (spare.shift() || jBagCards0(b).find(x => !bad(x))) : c); }; }
+{ const a = J13.eqShopR; J13.eqShopR = () => (jEarly('eq') ? -1 : a()); }
+{ const a = jPick; jPick = function (lv, root) { if (!jEarly('odds')) return a(lv, root); const o = J13.oddsOn; J13.oddsOn = 0; try { return a(lv, root); } finally { J13.oddsOn = o; } }; }
+{ const a = J13.oddsAt; J13.oddsAt = lv => { if (!jEarly('odds')) return a(lv); const o = J13.oddsOn; J13.oddsOn = 0; try { return a(lv); } finally { J13.oddsOn = o; } }; }
+{ const a = jNewChap; jNewChap = function (k) { const r = a.apply(this, arguments); const S = JS(); S.hint = S.hint || {}; if (J && k === JOPEN.guest && !S.hint.open4) { S.hint.open4 = 1; saveGame(); J.msg = { t: 0, s: '새로 열림: 손님! 이제 보따리에 손님 카드가 섞여요 · 고르면 판 내내 함께해요' }; } return r; }; }
 /* ---------- 그믐의 맹세 (기획 8의 3): 스스로 고르는 어려움. 일반 층과 그믐의 탑 모두에 걸린다. 첫 결말 뒤에 열린다 ---------- */
 const OATHS = [ // [id, 이름, 최대 단계, 단계당 점수, 효과]
   ['hp', '단단한 요괴', 3, 1, '적 체력 +20%씩'],
